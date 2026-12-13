@@ -326,7 +326,7 @@ def build_movie(
     ]
 
     if show_subtitles and subtitle_text:
-        chunks = split_captions(subtitle_text, num_chunks=num_chunks)
+        chunks = split_captions(subtitle_text, num_chunks=num_scenes)
         for idx, chunk in enumerate(chunks):
             start_t = idx * scene_dur
             end_t = (idx + 1) * scene_dur
