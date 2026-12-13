@@ -174,4 +174,45 @@
       "id": "cooking_kitchen_music",
       "title": "Kitchen Fire & Flip",
       "mode": "music_only",
-      "music_style": "
+      "music_style": "energetic_percussion",
+      "hook_banner": "Kitchen action mode",
+      "scenes": [
+        {
+          "shot": "home kitchen with warm stove flame, Monica in a comfortable cotton top standing before a hot tawa with ingredients ready",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "quick wrist-reflex shot of Monica flicking a spatula and flipping a golden dosa cleanly on the hot pan",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "close-up of rising steam around Monica's face, authentic skin texture, gold nose pin and eyelashes clearly visible",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "Monica reaching swiftly for a spice container with her left hand while stirring with her right",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "hot oil tempering sizzling in a small ladle as Monica holds the handle steady over the flame",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "reflex dodge shot as a tiny oil droplet pops—Monica blinking and tilting her head back sharply with a grin",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "Monica sliding the finished hot dosa onto a steel plate with a confident flourish",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "medium shot of Monica standing by the kitchen counter with a proud, playful smile",
+          "motion": "zoom_out"
+        }
+      ]
+    },
+    {
+      "id": "skiing_snow_run_music",
+      "title": "Snow Slope Carving",
+      "mode": "music_only",
+      "music_style": "energetic_
