@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import time
+import urllib.parse
 import wave
 from PIL import Image, ImageDraw, ImageFont
 import requests
@@ -114,46 +115,114 @@ def create_fallback_scene_image(title, shot_text, scene_index, output_path):
     print(f"Created fallback frame: {output_path}")
 
 
-def fetch_scene_image(prompt, output_path, title="", shot_text="", scene_index=0):
+def try_cloudflare_image(prompt, output_path):
     cf_account = os.environ.get("CF_ACCOUNT_ID", "").strip()
     cf_token = os.environ.get("CF_API_TOKEN", "").strip()
+    if not (cf_account and cf_token):
+        return False
 
-    if cf_account and cf_token:
-        url = (
-            f"https://api.cloudflare.com/client/v4/accounts/{cf_account}"
-            "/ai/run/@cf/black-forest-labs/flux-1-schnell"
-        )
-        headers = {
-            "Authorization": f"Bearer {cf_token}",
-            "Content-Type": "application/json",
-        }
-        payload = {
-            "prompt": prompt[:2048],
-            "steps": 6,
-        }
-        for attempt in range(1, 3):
-            try:
-                print(f"Generating {output_path} via Cloudflare Workers AI (attempt {attempt})...")
-                resp = requests.post(url, headers=headers, json=payload, timeout=90)
-                if resp.status_code == 200:
-                    data = resp.json()
-                    img_b64 = data.get("result", {}).get("image")
-                    if img_b64:
-                        raw_bytes = base64.b64decode(img_b64)
-                        if len(raw_bytes) > 15000:
-                            with open(output_path, "wb") as f:
-                                f.write(raw_bytes)
-                            print(f"Saved AI image {output_path} ({len(raw_bytes)} bytes)")
-                            return True
-                print(
-                    f"Cloudflare response skipped: status={resp.status_code}, "
-                    f"body={resp.text[:200]}"
-                )
-            except Exception as e:
-                print(f"Cloudflare fetch error on attempt {attempt}: {e}")
-            time.sleep(2)
-    else:
-        print("CF_ACCOUNT_ID or CF_API_TOKEN not set; using fallback card.")
+    url = (
+        f"https://api.cloudflare.com/client/v4/accounts/{cf_account}"
+        "/ai/run/@cf/black-forest-labs/flux-1-schnell"
+    )
+    headers = {
+        "Authorization": f"Bearer {cf_token}",
+        "Content-Type": "application/json",
+    }
+    payload = {
+        "prompt": prompt[:2048],
+        "steps": 6,
+    }
+    for attempt in range(1, 3):
+        try:
+            print(f"Generating {output_path} via Cloudflare Workers AI (attempt {attempt})...")
+            resp = requests.post(url, headers=headers, json=payload, timeout=90)
+            if resp.status_code == 200:
+                data = resp.json()
+                img_b64 = data.get("result", {}).get("image")
+                if img_b64:
+                    raw_bytes = base64.b64decode(img_b64)
+                    if len(raw_bytes) > 15000:
+                        with open(output_path, "wb") as f:
+                            f.write(raw_bytes)
+                        print(f"Saved Cloudflare AI image {output_path} ({len(raw_bytes)} bytes)")
+                        return True
+            if resp.status_code == 429:
+                print("Cloudflare daily 10,000 Neurons limit reached (429); switching to free backup...")
+                return False
+            print(
+                f"Cloudflare response skipped: status={resp.status_code}, "
+                f"body={resp.text[:180]}"
+            )
+        except Exception as e:
+            print(f"Cloudflare fetch error on attempt {attempt}: {e}")
+        time.sleep(2)
+    return False
+
+
+def try_pollinations_backup(prompt, output_path, scene_index=0):
+    encoded_prompt = urllib.parse.quote(prompt[:900])
+    seed = random.randint(1000, 999999) + scene_index
+    endpoints = [
+        f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=768&height=1344&model=flux&nologo=true&seed={seed}",
+        f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=768&height=1344&model=turbo&nologo=true&seed={seed + 7}",
+        f"https://pollinations.ai/p/{encoded_prompt}?width=768&height=1344&nologo=true&seed={seed + 13}",
+    ]
+    headers = {
+        "User-Agent": "Mozilla/5.0 (compatible; MonicaShortsBot/1.0)",
+        "Accept": "image/jpeg,image/png,image/*,*/*",
+    }
+    for idx, url in enumerate(endpoints, start=1):
+        try:
+            print(f"Generating {output_path} via Pollinations free backup (mirror {idx})...")
+            resp = requests.get(url, headers=headers, timeout=90)
+            content_type = resp.headers.get("Content-Type", "").lower()
+            if resp.status_code == 200 and "image" in content_type and len(resp.content) > 20000:
+                with open(output_path, "wb") as f:
+                    f.write(resp.content)
+                print(f"Saved Pollinations backup image {output_path} ({len(resp.content)} bytes)")
+                return True
+            print(
+                f"Pollinations mirror {idx} skipped: status={resp.status_code}, "
+                f"type={content_type}, size={len(resp.content)}"
+            )
+        except Exception as e:
+            print(f"Pollinations mirror {idx} error: {e}")
+        time.sleep(3)
+    return False
+
+
+def try_huggingface_backup(prompt, output_path):
+    hf_token = os.environ.get("HF_TOKEN", "").strip()
+    if not hf_token:
+        return False
+
+    url = "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell"
+    headers = {
+        "Authorization": f"Bearer {hf_token}",
+        "Content-Type": "application/json",
+    }
+    try:
+        print(f"Generating {output_path} via Hugging Face free backup...")
+        resp = requests.post(url, headers=headers, json={"inputs": prompt[:1000]}, timeout=90)
+        if resp.status_code == 200 and len(resp.content) > 20000:
+            with open(output_path, "wb") as f:
+                f.write(resp.content)
+            print(f"Saved Hugging Face backup image {output_path} ({len(resp.content)} bytes)")
+            return True
+        print(f"Hugging Face backup skipped: status={resp.status_code}")
+    except Exception as e:
+        print(f"Hugging Face backup error: {e}")
+    return False
+
+
+def fetch_scene_image(prompt, output_path, title="", shot_text="", scene_index=0):
+    if try_cloudflare_image(prompt, output_path):
+        return True
+    if try_pollinations_backup(prompt, output_path, scene_index=scene_index):
+        return True
+    if try_huggingface_backup(prompt, output_path):
+        return True
 
     create_fallback_scene_image(title, shot_text, scene_index, output_path)
     return False
@@ -422,12 +491,6 @@ if __name__ == "__main__":
     has_cf_tok = bool(os.environ.get("CF_API_TOKEN", "").strip())
     print(f"Secret Check -> CF_ACCOUNT_ID present: {has_cf_id} | CF_API_TOKEN present: {has_cf_tok}")
 
-    if not (has_cf_id and has_cf_tok) and os.environ.get("ALLOW_TEXT_FALLBACK", "").lower() != "true":
-        raise RuntimeError(
-            "Missing CF_ACCOUNT_ID or CF_API_TOKEN in GitHub Repository Secrets. "
-            "Add both under Settings -> Secrets and variables -> Actions."
-        )
-
     char, ep = pick_episode()
     daily_challenges = [
         ("BLINK TEST", "Who stays calm when everything goes fast?"),
@@ -474,7 +537,7 @@ if __name__ == "__main__":
 
     if ai_image_count == 0 and os.environ.get("ALLOW_TEXT_FALLBACK", "").lower() != "true":
         raise RuntimeError(
-            "No AI images of Monica were generated. Check CF_ACCOUNT_ID and CF_API_TOKEN permissions."
+            "No AI images of Monica were generated across Cloudflare or free backups."
         )
 
     if ep["mode"] == "music_only":
