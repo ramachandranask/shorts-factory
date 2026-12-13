@@ -20,7 +20,11 @@ STATE_FILE = "used_avatars.json"
 
 def pick_episode():
     with open(CONFIG_FILE, "r", encoding="utf-8") as f:
-        data = json.load(f)
+        raw_text = f.read()
+
+    # Strip raw ASCII control characters (newlines/tabs/hidden chars) so JSON parses reliably
+    sanitized_text = "".join(ch if ord(ch) >= 32 else " " for ch in raw_text)
+    data = json.loads(sanitized_text)
 
     used = []
     if os.path.exists(STATE_FILE):
@@ -113,9 +117,13 @@ async def generate_dialogue_voice(text, output_path="voice.mp3"):
 
 def get_audio_duration(audio_path):
     cmd = [
-        "ffprobe", "-v", "error",
-        "-show_entries", "format=duration",
-        "-of", "default=noprint_wrappers=1:nokey=1",
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
         audio_path,
     ]
     result = subprocess.run(cmd, capture_output=True, text=True, check=True)
@@ -158,11 +166,20 @@ def render_scene_clip(image_path, duration, motion, clip_path):
 
     vf = f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{zp}"
     cmd = [
-        "ffmpeg", "-y",
-        "-i", image_path,
-        "-vf", vf,
-        "-t", f"{duration:.2f}",
-        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30",
+        "ffmpeg",
+        "-y",
+        "-i",
+        image_path,
+        "-vf",
+        vf,
+        "-t",
+        f"{duration:.2f}",
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        "-r",
+        "30",
         clip_path,
     ]
     subprocess.run(cmd, check=True)
@@ -171,10 +188,18 @@ def render_scene_clip(image_path, duration, motion, clip_path):
 def split_captions(text, num_chunks=8):
     words = text.split()
     chunk_size = max(1, (len(words) + num_chunks - 1) // num_chunks)
-    return [" ".join(words[i:i + chunk_size]) for i in range(0, len(words), chunk_size)]
+    return [" ".join(words[i : i + chunk_size]) for i in range(0, len(words), chunk_size)]
 
 
-def build_movie(scene_images, motions, audio_path, hook_banner, subtitle_text, show_subtitles, output_path="short.mp4"):
+def build_movie(
+    scene_images,
+    motions,
+    audio_path,
+    hook_banner,
+    subtitle_text,
+    show_subtitles,
+    output_path="short.mp4",
+):
     audio_dur = get_audio_duration(audio_path)
     total_duration = min(max(audio_dur + 0.5, 55.0), 60.0)
     num_scenes = len(scene_images)
@@ -191,7 +216,19 @@ def build_movie(scene_images, motions, audio_path, hook_banner, subtitle_text, s
             f.write(f"file '{clip}'\n")
 
     subprocess.run(
-        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "concat.txt", "-c", "copy", "merged_video.mp4"],
+        [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "concat",
+            "-safe",
+            "0",
+            "-i",
+            "concat.txt",
+            "-c",
+            "copy",
+            "merged_video.mp4",
+        ],
         check=True,
     )
 
@@ -215,13 +252,24 @@ def build_movie(scene_images, motions, audio_path, hook_banner, subtitle_text, s
             )
 
     cmd = [
-        "ffmpeg", "-y",
-        "-i", "merged_video.mp4",
-        "-i", audio_path,
-        "-vf", ",".join(draw_filters),
-        "-t", f"{total_duration:.2f}",
-        "-c:v", "libx264", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "192k",
+        "ffmpeg",
+        "-y",
+        "-i",
+        "merged_video.mp4",
+        "-i",
+        audio_path,
+        "-vf",
+        ",".join(draw_filters),
+        "-t",
+        f"{total_duration:.2f}",
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
         output_path,
     ]
     subprocess.run(cmd, check=True)
@@ -262,45 +310,4 @@ if __name__ == "__main__":
     scene_imgs = []
     motions = []
     for i, sc in enumerate(ep["scenes"]):
-        img_name = f"scene_{i}.jpg"
-        full_prompt = (
-            f"{char['identity_lock']}, {sc['shot']}, "
-            f"prominent focus on {char['trademarks']}, "
-            f"natural physical motion and reflexes, zero beauty filter"
-        )
-        fetch_scene_image(full_prompt, img_name)
-        scene_imgs.append(img_name)
-        motions.append(sc["motion"])
-
-    shutil.copy(scene_imgs[min(2, len(scene_imgs) - 1)], "monica.jpg")
-
-    if ep["mode"] == "music_only":
-        target_len = 60.0
-        generate_music_track(
-            target_len,
-            style=ep.get("music_style", "energetic_percussion"),
-            output_path="music.wav",
-        )
-        audio_file = "music.wav"
-        subtitle_text = ""
-        show_subs = False
-    else:
-        asyncio.run(generate_dialogue_voice(ep["voice_script"], "voice.mp3"))
-        audio_file = "voice.mp3"
-        subtitle_text = ep["voice_script"]
-        show_subs = True
-
-    build_movie(
-        scene_imgs,
-        motions,
-        audio_file,
-        ep["hook_banner"],
-        subtitle_text,
-        show_subs,
-        "short.mp4",
-    )
-    upload_youtube(
-        "short.mp4",
-        f"{ep['hook_banner']} | {ep['title']} #Monica #Shorts",
-        f"{ep['title']} - Monica #Monica #Shorts #Cinema #Trending",
-    )
+        img_name =
