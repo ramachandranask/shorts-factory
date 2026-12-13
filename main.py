@@ -3,6 +3,7 @@ import json
 import os
 import random
 import subprocess
+import time
 import urllib.parse
 import requests
 import edge_tts
@@ -55,12 +56,33 @@ def pick_episode():
 
 def generate_image(prompt, output_path="monica.jpg"):
     encoded = urllib.parse.quote(prompt)
-    seed = random.randint(1, 999999)
-    url = f"https://image.pollinations.ai/prompt/{encoded}?width=1080&height=1920&model=flux&nologo=true&seed={seed}"
-    resp = requests.get(url, timeout=90)
-    resp.raise_for_status()
-    with open(output_path, "wb") as f:
-        f.write(resp.content)
+    models = ["flux", "turbo"]
+
+    for attempt in range(3):
+        model = models[min(attempt, len(models) - 1)]
+        seed = random.randint(1, 999999)
+        url = (
+            f"https://image.pollinations.ai/prompt/{encoded}"
+            f"?width=1080&height=1920&model={model}&nologo=true&seed={seed}"
+        )
+        try:
+            print(f"Fetching Monica image (attempt {attempt + 1}, model={model})...")
+            resp = requests.get(url, timeout=120)
+            if (
+                resp.status_code == 200
+                and "image" in resp.headers.get("Content-Type", "")
+                and len(resp.content) > 15000
+            ):
+                with open(output_path, "wb") as f:
+                    f.write(resp.content)
+                print(f"Saved valid image ({len(resp.content)} bytes)")
+                return
+            print(f"Invalid image response: status={resp.status_code}, size={len(resp.content)}")
+        except Exception as e:
+            print(f"Image fetch error: {e}")
+        time.sleep(3)
+
+    raise RuntimeError("Failed to generate a valid Monica image after 3 attempts.")
 
 
 async def generate_voice(text, output_path="voice.mp3"):
@@ -73,25 +95,40 @@ async def generate_voice(text, output_path="voice.mp3"):
     await communicate.save(output_path)
 
 
+def get_audio_duration(audio_path):
+    cmd = [
+        "ffprobe", "-v", "error",
+        "-show_entries", "format=duration",
+        "-of", "default=noprint_wrappers=1:nokey=1",
+        audio_path,
+    ]
+    result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    return float(result.stdout.strip())
+
+
 def build_video(image_path, audio_path, hook_text, output_path="short.mp4"):
-    # Escape characters that can break FFmpeg drawtext
+    duration = get_audio_duration(audio_path) + 0.5
+    total_frames = int(duration * 30)
     safe_text = hook_text.replace("'", "").replace(":", " -")
+
     vf = (
         "scale=1080:1920:force_original_aspect_ratio=increase,"
         "crop=1080:1920,"
-        "zoompan=z='min(zoom+0.0012,1.12)':d=300:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,"
+        f"zoompan=z='min(zoom+0.001,1.10)':d={total_frames}:"
+        "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,"
         f"drawtext=text='{safe_text}':fontcolor=white:fontsize=54:"
         "box=1:boxcolor=black@0.65:boxborderw=18:"
         "x=(w-text_w)/2:y=220:enable='between(t,0,3.5)'"
     )
     cmd = [
         "ffmpeg", "-y",
-        "-loop", "1", "-i", image_path,
+        "-i", image_path,
         "-i", audio_path,
         "-vf", vf,
+        "-t", f"{duration:.2f}",
         "-c:v", "libx264", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k",
-        "-shortest", output_path,
+        output_path,
     ]
     subprocess.run(cmd, check=True)
 
