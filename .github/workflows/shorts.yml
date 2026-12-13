@@ -1,15 +1,16 @@
-name: Monica Shorts Factory
+name: Monica Action & Reflex Beats
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "0 2 * * *"
+    - cron: "0 14 * * *"
 
 permissions:
   contents: write
 
 jobs:
-  generate-and-upload:
+  generate-action-short:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
@@ -26,19 +27,21 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-dejavu-core
           pip install -r requirements.txt
 
-      - name: Generate and Upload Monica Short
+      - name: Generate and Upload Action Short
         env:
+          EPISODE_MODE: "music_only"
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-     run: python main.py
+        run: python main.py
 
-      - name: Save avatar state and preview image
+      - name: Save state and preview image
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main || true
           git add -f used_avatars.json monica.jpg
-          git diff --staged --quiet || git commit -m "chore: update Monica avatar state and preview image"
+          git diff --staged --quiet || git commit -m "chore: update action episode state and Monica preview"
           git push
