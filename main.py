@@ -2,6 +2,7 @@ import asyncio
 import json
 import os
 import random
+import shutil
 import subprocess
 import time
 import urllib.parse
@@ -15,7 +16,7 @@ CONFIG_FILE = "monica_character.json"
 STATE_FILE = "used_avatars.json"
 
 
-def pick_episode():
+def pick_story():
     with open(CONFIG_FILE, "r", encoding="utf-8") as f:
         data = json.load(f)
 
@@ -24,37 +25,20 @@ def pick_episode():
         with open(STATE_FILE, "r", encoding="utf-8") as f:
             used = json.load(f)
 
-    remaining = [a for a in data["avatars"] if a["id"] not in used]
+    remaining = [s for s in data["stories"] if s["id"] not in used]
     if not remaining:
         used = []
-        remaining = data["avatars"]
+        remaining = data["stories"]
 
-    avatar = random.choice(remaining)
-    used.append(avatar["id"])
+    story = random.choice(remaining)
+    used.append(story["id"])
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(used, f, indent=2)
 
-    hook = random.choice(data["hook_formulas"])
-    char = data["character"]
-
-    image_prompt = (
-        f"{char['identity_lock']}, {avatar['outfit_and_scene']}, "
-        f"prominent focus on {char['trademarks']}, medium close-up candid frame, "
-        f"authentic human skin pores, zero beauty filter"
-    )
-    script = hook["script_template"].format(avatar_label=avatar["label"])
-
-    return {
-        "avatar_label": avatar["label"],
-        "hook_text": hook["hook_text"],
-        "image_prompt": image_prompt,
-        "script": script,
-        "title": f"{hook['hook_text']} | {avatar['label']} #Monica #Shorts",
-        "description": f"{script}\n\n#Monica #Shorts #Relatable #Trending",
-    }
+    return data["character"], story
 
 
-def generate_image(prompt, output_path="monica.jpg"):
+def fetch_scene_image(prompt, output_path):
     encoded = urllib.parse.quote(prompt)
     models = ["flux", "turbo"]
 
@@ -66,7 +50,7 @@ def generate_image(prompt, output_path="monica.jpg"):
             f"?width=1080&height=1920&model={model}&nologo=true&seed={seed}"
         )
         try:
-            print(f"Fetching Monica image (attempt {attempt + 1}, model={model})...")
+            print(f"Generating {output_path} (attempt {attempt + 1}, model={model})...")
             resp = requests.get(url, timeout=120)
             if (
                 resp.status_code == 200
@@ -75,21 +59,20 @@ def generate_image(prompt, output_path="monica.jpg"):
             ):
                 with open(output_path, "wb") as f:
                     f.write(resp.content)
-                print(f"Saved valid image ({len(resp.content)} bytes)")
                 return
-            print(f"Invalid image response: status={resp.status_code}, size={len(resp.content)}")
         except Exception as e:
-            print(f"Image fetch error: {e}")
-        time.sleep(3)
+            print(f"Fetch error for {output_path}: {e}")
+        time.sleep(2)
 
-    raise RuntimeError("Failed to generate a valid Monica image after 3 attempts.")
+    raise RuntimeError(f"Failed to generate {output_path}")
 
 
-async def generate_voice(text, output_path="voice.mp3"):
+async def generate_tamil_voice(text, output_path="voice.mp3"):
+    # Slightly slower/natural pace (-5%) so a rich 60-second action story lands right around 55-60s
     communicate = edge_tts.Communicate(
         text=text,
-        voice="en-IN-NeerjaNeural",
-        rate="+5%",
+        voice="ta-IN-PallaviNeural",
+        rate="-5%",
         pitch="-2Hz",
     )
     await communicate.save(output_path)
@@ -106,26 +89,106 @@ def get_audio_duration(audio_path):
     return float(result.stdout.strip())
 
 
-def build_video(image_path, audio_path, hook_text, output_path="short.mp4"):
-    duration = get_audio_duration(audio_path) + 0.5
-    total_frames = int(duration * 30)
-    safe_text = hook_text.replace("'", "").replace(":", " -")
+def render_scene_clip(image_path, duration, motion, clip_path):
+    frames = max(int(duration * 30), 30)
+    if motion == "shake_zoom":
+        # Kinetic impact zoom + high-frequency reflex shake
+        zp = (
+            f"zoompan=z='min(zoom+0.003,1.25)':d={frames}:"
+            "x='iw/2-(iw/zoom/2)+sin(on*1.4)*18':"
+            "y='ih/2-(ih/zoom/2)+cos(on*1.7)*14':s=1080x1920:fps=30"
+        )
+    elif motion == "zoom_in_fast":
+        zp = (
+            f"zoompan=z='min(zoom+0.0028,1.24)':d={frames}:"
+            "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30"
+        )
+    elif motion == "zoom_out":
+        zp = (
+            f"zoompan=z='max(1.20-0.0022*on,1.0)':d={frames}:"
+            "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30"
+        )
+    elif motion == "pan_right_fast":
+        zp = (
+            f"zoompan=z='1.15':d={frames}:"
+            "x='min(on*3.5,iw-iw/zoom)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30"
+        )
+    elif motion == "pan_left_fast":
+        zp = (
+            f"zoompan=z='1.15':d={frames}:"
+            "x='max((iw-iw/zoom)-on*3.5,0)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30"
+        )
+    else:  # zoom_in
+        zp = (
+            f"zoompan=z='min(zoom+0.0014,1.15)':d={frames}:"
+            "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30"
+        )
 
-    vf = (
-        "scale=1080:1920:force_original_aspect_ratio=increase,"
-        "crop=1080:1920,"
-        f"zoompan=z='min(zoom+0.001,1.10)':d={total_frames}:"
-        "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,"
-        f"drawtext=text='{safe_text}':fontcolor=white:fontsize=54:"
-        "box=1:boxcolor=black@0.65:boxborderw=18:"
-        "x=(w-text_w)/2:y=220:enable='between(t,0,3.5)'"
-    )
+    vf = f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{zp}"
     cmd = [
         "ffmpeg", "-y",
         "-i", image_path,
-        "-i", audio_path,
         "-vf", vf,
         "-t", f"{duration:.2f}",
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30",
+        clip_path,
+    ]
+    subprocess.run(cmd, check=True)
+
+
+def split_captions(script, num_chunks=8):
+    words = script.split()
+    chunk_size = max(1, (len(words) + num_chunks - 1) // num_chunks)
+    return [" ".join(words[i:i + chunk_size]) for i in range(0, len(words), chunk_size)]
+
+
+def build_action_movie(scene_images, motions, audio_path, hook_banner, script, output_path="short.mp4"):
+    # Target up to 60 seconds total for full 60s Short pacing
+    audio_dur = get_audio_duration(audio_path)
+    total_duration = min(max(audio_dur + 0.5, 45.0), 60.0)
+    num_scenes = len(scene_images)
+    scene_dur = total_duration / num_scenes
+
+    clip_files = []
+    for idx, (img, mot) in enumerate(zip(scene_images, motions)):
+        clip_name = f"clip_{idx}.mp4"
+        render_scene_clip(img, scene_dur, mot, clip_name)
+        clip_files.append(clip_name)
+
+    with open("concat.txt", "w", encoding="utf-8") as f:
+        for clip in clip_files:
+            f.write(f"file '{clip}'\n")
+
+    subprocess.run(
+        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "concat.txt", "-c", "copy", "merged_video.mp4"],
+        check=True,
+    )
+
+    safe_hook = hook_banner.replace("'", "").replace(":", " -")
+    chunks = split_captions(script, num_scenes)
+
+    draw_filters = [
+        f"drawtext=text='{safe_hook}':fontcolor=yellow:fontsize=54:"
+        "box=1:boxcolor=black@0.75:boxborderw=18:"
+        "x=(w-text_w)/2:y=180:enable='between(t,0,4.0)'"
+    ]
+
+    for idx, chunk in enumerate(chunks):
+        start_t = idx * scene_dur
+        end_t = (idx + 1) * scene_dur
+        safe_sub = chunk.replace("'", "").replace(":", " -")
+        draw_filters.append(
+            f"drawtext=text='{safe_sub}':fontcolor=white:fontsize=44:"
+            "box=1:boxcolor=black@0.72:boxborderw=16:"
+            f"x=(w-text_w)/2:y=1480:enable='between(t,{start_t:.2f},{end_t:.2f})'"
+        )
+
+    cmd = [
+        "ffmpeg", "-y",
+        "-i", "merged_video.mp4",
+        "-i", audio_path,
+        "-vf", ",".join(draw_filters),
+        "-t", f"{total_duration:.2f}",
         "-c:v", "libx264", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k",
         output_path,
@@ -147,7 +210,7 @@ def upload_youtube(video_path, title, description):
         "snippet": {
             "title": title[:100],
             "description": description,
-            "tags": ["Monica", "Shorts", "Comedy", "Relatable", "Indian"],
+            "tags": ["Monica", "TamilActionShorts", "Reflex", "Tanglish", "Shorts"],
             "categoryId": "24",
         },
         "status": {
@@ -158,13 +221,40 @@ def upload_youtube(video_path, title, description):
     media = MediaFileUpload(video_path, chunksize=-1, resumable=True, mimetype="video/mp4")
     request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
     response = request.execute()
-    print("Uploaded Video ID:", response["id"])
+    print("Uploaded 60s Action Short ID:", response["id"])
 
 
 if __name__ == "__main__":
-    ep = pick_episode()
-    print("Generating episode:", ep["avatar_label"], "|", ep["hook_text"])
-    generate_image(ep["image_prompt"], "monica.jpg")
-    asyncio.run(generate_voice(ep["script"], "voice.mp3"))
-    build_video("monica.jpg", "voice.mp3", ep["hook_text"], "short.mp4")
-    upload_youtube("short.mp4", ep["title"], ep["description"])
+    char, story = pick_story()
+    print("Directing 60s Monica Action Movie:", story["title"])
+
+    scene_imgs = []
+    motions = []
+    for i, sc in enumerate(story["scenes"]):
+        img_name = f"scene_{i}.jpg"
+        full_prompt = (
+            f"{char['identity_lock']}, {sc['shot']}, "
+            f"prominent focus on {char['trademarks']}, "
+            f"dynamic action framing, realistic human limbs and reflexes, zero beauty filter"
+        )
+        fetch_scene_image(full_prompt, img_name)
+        scene_imgs.append(img_name)
+        motions.append(sc["motion"])
+
+    # Save the reflex impact frame (scene_2.jpg) as monica.jpg for GitHub preview
+    shutil.copy(scene_imgs[2], "monica.jpg")
+
+    asyncio.run(generate_tamil_voice(story["voice_script"], "voice.mp3"))
+    build_action_movie(
+        scene_imgs,
+        motions,
+        "voice.mp3",
+        story["hook_banner"],
+        story["voice_script"],
+        "short.mp4",
+    )
+    upload_youtube(
+        "short.mp4",
+        f"{story['hook_banner']} | {story['title']} #Monica #Shorts",
+        f"{story['voice_script']}\n\n#Monica #ActionShorts #TamilShorts #Reflex #Shorts",
+    )
