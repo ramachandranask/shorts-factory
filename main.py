@@ -320,9 +320,9 @@ def build_movie(
 
     safe_hook = hook_banner.replace("'", "").replace(":", " -")
     draw_filters = [
-        f"drawtext=text='{safe_hook}':fontcolor=yellow:fontsize=52:"
+        f"drawtext=text='{safe_hook}':fontcolor=yellow:fontsize=48:"
         "box=1:boxcolor=black@0.72:boxborderw=16:"
-        "x=(w-text_w)/2:y=180:enable='between(t,0,3.5)'"
+        "x=(w-text_w)/2:y=180:enable='between(t,0,3.8)'"
     ]
 
     if show_subtitles and subtitle_text:
@@ -401,18 +401,20 @@ if __name__ == "__main__":
         )
 
     char, ep = pick_episode()
-    capability_tags = [
-        "REFLEX TEST",
-        "SPEED CHALLENGE",
-        "WIT TWIST",
-        "NERVE CHECK",
-        "FOCUS TEST",
-        "BALANCE RUN",
+    daily_challenges = [
+        ("BLINK TEST", "Who stays calm when everything goes fast?"),
+        ("LAST SECOND SAVE", "Can she catch it before it hits the floor?"),
+        ("NO PANIC ZONE", "One wrong move and game over!"),
+        ("SUDDEN ULTA", "Everything changes in the last 3 seconds!"),
+        ("4-SEAT TRAIN GAME", "Four friends, one quick rule, zero time to think!"),
+        ("WINDOW SEAT FACE-OFF", "Two people, one split-second reaction!"),
+        ("DAILY LOCAL GANG", "Same train gang, new mind game today!"),
+        ("GROUP BET", "Who gets caught first in this 4-player round?"),
     ]
-    today_tag = random.choice(capability_tags)
-    dynamic_hook = f"{today_tag}: {ep['hook_banner']}"
+    test_name, plain_line = random.choice(daily_challenges)
+    dynamic_hook = f"{test_name} - {plain_line}"
 
-    print("Building episode:", ep["title"], "| Mode:", ep["mode"], "| Tag:", today_tag)
+    print("Building episode:", ep["title"], "| Mode:", ep["mode"], "| Challenge:", test_name)
 
     scene_imgs = []
     motions = []
@@ -420,10 +422,13 @@ if __name__ == "__main__":
 
     for i, sc in enumerate(ep["scenes"]):
         img_name = f"scene_{i}.jpg"
+        group_hint = ""
+        if "TRAIN" in test_name or "GROUP" in test_name or "FACE-OFF" in test_name:
+            group_hint = ", surrounded by fellow train commuters playing a fast group game together"
         full_prompt = (
-            f"{char['identity_lock']}, {sc['shot']}, "
+            f"{char['identity_lock']}, {sc['shot']}{group_hint}, "
             f"prominent focus on {char['trademarks']}, "
-            f"natural physical motion and reflexes, zero beauty filter"
+            f"natural everyday action, zero beauty filter"
         )
         got_ai = fetch_scene_image(
             full_prompt,
