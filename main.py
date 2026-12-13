@@ -117,13 +117,12 @@ def fetch_scene_image(prompt, output_path, title="", shot_text="", scene_index=0
             "Authorization": f"Bearer {cf_token}",
             "Content-Type": "application/json",
         }
-        payload = {
-            "prompt": prompt,
-            "num_steps": 6,
-            "width": 768,
-            "height": 1344,
-        }
         for attempt in range(1, 3):
+            payload = {
+                "prompt": prompt[:2048],
+                "steps": 4,
+                "seed": random.randint(1, 999999),
+            }
             try:
                 print(f"Generating {output_path} via Cloudflare Workers AI (attempt {attempt})...")
                 resp = requests.post(url, headers=headers, json=payload, timeout=90)
@@ -392,6 +391,16 @@ def upload_youtube(video_path, title, description):
 
 
 if __name__ == "__main__":
+    has_cf_id = bool(os.environ.get("CF_ACCOUNT_ID", "").strip())
+    has_cf_tok = bool(os.environ.get("CF_API_TOKEN", "").strip())
+    print(f"Secret Check -> CF_ACCOUNT_ID present: {has_cf_id} | CF_API_TOKEN present: {has_cf_tok}")
+
+    if not (has_cf_id and has_cf_tok) and os.environ.get("ALLOW_TEXT_FALLBACK", "").lower() != "true":
+        raise RuntimeError(
+            "Missing CF_ACCOUNT_ID or CF_API_TOKEN in GitHub Repository Secrets. "
+            "Add both under Settings -> Secrets and variables -> Actions."
+        )
+
     char, ep = pick_episode()
     capability_tags = [
         "REFLEX TEST",
@@ -433,8 +442,7 @@ if __name__ == "__main__":
 
     if ai_image_count == 0 and os.environ.get("ALLOW_TEXT_FALLBACK", "").lower() != "true":
         raise RuntimeError(
-            "No AI images of Monica were generated. Add CF_ACCOUNT_ID and CF_API_TOKEN "
-            "to GitHub Secrets to generate real visuals before uploading."
+            "No AI images of Monica were generated. Check CF_ACCOUNT_ID and CF_API_TOKEN permissions."
         )
 
     if ep["mode"] == "music_only":
