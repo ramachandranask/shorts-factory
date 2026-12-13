@@ -117,12 +117,11 @@ def fetch_scene_image(prompt, output_path, title="", shot_text="", scene_index=0
             "Authorization": f"Bearer {cf_token}",
             "Content-Type": "application/json",
         }
+        payload = {
+            "prompt": prompt[:2048],
+            "steps": 4,
+        }
         for attempt in range(1, 3):
-            payload = {
-                "prompt": prompt[:2048],
-                "steps": 4,
-                "seed": random.randint(1, 999999),
-            }
             try:
                 print(f"Generating {output_path} via Cloudflare Workers AI (attempt {attempt})...")
                 resp = requests.post(url, headers=headers, json=payload, timeout=90)
@@ -327,7 +326,7 @@ def build_movie(
     ]
 
     if show_subtitles and subtitle_text:
-        chunks = split_captions(subtitle_text, num_chunks=num_scenes)
+        chunks = split_captions(subtitle_text, num_chunks=num_chunks)
         for idx, chunk in enumerate(chunks):
             start_t = idx * scene_dur
             end_t = (idx + 1) * scene_dur
