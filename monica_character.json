@@ -2,126 +2,331 @@
   "character": {
     "name": "Monica",
     "trademarks": "tiny sparkling gold nose pin on her left nostril, thick fluttery natural eyelashes, warm realistic medium-brown South Indian skin with natural pores",
-    "identity_lock": "Monica, a sharp, agile 24-year-old Tamil woman with warm realistic medium-brown Indian skin, visible natural skin texture, tiny sparkling gold nose pin on her left nostril, thick fluttery eyelashes, expressive dark brown eyes, long dark wavy hair whipping with movement, raw action-cinema realism, vertical 9:16 framing, natural skin and sweat details",
+    "identity_lock": "Monica, an expressive 24-year-old Tamil woman (or 17-year-old school girl when in school scene) with warm realistic medium-brown Indian skin, visible natural skin texture, tiny sparkling gold nose pin on her left nostril, thick fluttery eyelashes, dark brown eyes, natural hair movement, candid cinema realism, vertical 9:16 framing, authentic lighting",
     "negative_prompt": "plastic skin, airbrushed, porcelain white skin, Western features, blurry, deformed hands, extra fingers, missing nose pin, cartoon, 3d render, watermark, nudity, explicit"
   },
-  "stories": [
+  "episodes": [
     {
-      "id": "chennai_alley_reflex_chase",
-      "title": "60s Alley Reflex & Counter",
-      "hook_banner": "60 SEC ACTION: Reflex test!",
-      "voice_script": "Night eleven manikku Chennai sandhu-la rendu rowdies bag-ah pudunga vandhaanga. Mudhalavan kai neettinaan—Monica oru fraction of a second-la odambai tilt panni avan kai-ah pidichu twist pannaa! Rendavadhu aal mela vandhaan, Monica left leg pivot panni shoulder block koduthu avanai wall-la thallittaa. Adutha three seconds-la bag-ah safe-aa pudichu, hair-ah flip panni, one look-la rendu peraiyum freeze aakkittaa. Reflex na idhaan!",
+      "id": "village_chores_music",
+      "title": "Village Chores Beat",
+      "mode": "music_only",
+      "music_style": "energetic_percussion",
+      "hook_banner": "Village morning rhythm",
       "scenes": [
         {
-          "shot": "narrow lit Chennai side-street at 11 PM, Monica walking with a sling bag as two aggressive men in dark jackets step out blocking the path ahead",
-          "motion": "zoom_in"
-        },
-        {
-          "shot": "first attacker lunging forward with outstretched hand toward Monica's bag, motion lines in air",
+          "shot": "sunlit Tamil village courtyard at dawn, Monica in a cotton half-saree sweeping the brick courtyard with a traditional broom, dust catching golden rays, gold nose pin glinting",
           "motion": "pan_right_fast"
         },
         {
-          "shot": "instant reflex shot: Monica's torso snapping sideways, head whipping fast, dark hair flying, left forearm raised in a sharp block while her gold nose pin catches streetlamp light",
-          "motion": "shake_zoom"
-        },
-        {
-          "shot": "close-up action frame of Monica's hand gripping and twisting the attacker's wrist mid-motion, intense focused eyes and flared eyelashes",
+          "shot": "close-up reflex shot of Monica lifting a brass pot of water smoothly onto her hip, forearm muscles tensing, eyelashes fluttering",
           "motion": "zoom_in_fast"
         },
         {
-          "shot": "second man charging in from the side with a raised fist while Monica pivots her back foot and drops her center of gravity into a fighting stance",
+          "shot": "Monica carrying the brass pot gracefully across the courtyard while a rooster and village dog trot beside her",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "dramatic low-angle shot of Monica setting the pot down with a sharp thud and tossing her braid with a confident grin",
+          "motion": "shake_zoom"
+        }
+      ]
+    },
+    {
+      "id": "farming_field_dialogue",
+      "title": "Paddy Field Banter",
+      "mode": "dialogue",
+      "hook_banner": "Vayal-la oru twist!",
+      "voice_script": "Farmer Anna: 'Monica, unakku nattu naduvum theriyuma?' Monica: 'Paathukitte iru anna, unna vida vegamaa mudikkiren!'",
+      "scenes": [
+        {
+          "shot": "lush green paddy field in Tamil Nadu under morning sun, Monica in a rolled-sleeve cotton shirt and mud-splashed hem standing with a senior male farmer",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "close-up of the older farmer teasing Monica with a skeptical smirk while holding paddy saplings",
           "motion": "pan_left_fast"
         },
         {
-          "shot": "high-impact reflex moment: Monica driving her shoulder and hip forward into the second man, sending him stumbling against a brick wall",
+          "shot": "fast-reflex shot of Monica bending and planting rice shoots in rapid rhythm, water splashing lightly on her hands and face",
           "motion": "shake_zoom"
         },
         {
-          "shot": "Monica spinning cleanly on her heel, clutching her bag strap tight against her chest, hair swirling mid-turn",
+          "shot": "Monica standing upright wiping her forehead with the back of her wrist, gold nose pin shining, giving a victorious look to the farmer",
+          "motion": "zoom_in_fast"
+        }
+      ]
+    },
+    {
+      "id": "school_age_bell_dialogue",
+      "title": "School Bench Last-Minute Escape",
+      "mode": "dialogue",
+      "hook_banner": "Bell adichiduchu! Homework!",
+      "voice_script": "Benchmate: 'Monica, teacher varraanga! Notebook enga?' Monica: 'Relax ma, ippo dhaan last line ezhudhi mudichen!'",
+      "scenes": [
+        {
+          "shot": "17-year-old school-age Monica in a crisp blue-and-white senior school uniform with two oiled braids and tiny nose pin, sitting at a wooden classroom desk",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "panicked benchmate nudging Monica's shoulder and pointing toward the classroom doorway",
           "motion": "pan_right_fast"
         },
         {
-          "shot": "dramatic medium-close hero frame of Monica catching her breath with chest rising, chin slightly raised, sharp side-glance with sparkling gold nose pin and thick lashes",
+          "shot": "rapid hand-reflex shot of Monica scribbling fast with a pen, snapping the notebook shut right as footsteps approach",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "Monica sitting straight with hands folded innocently and thick eyelashes blinking as a strict teacher walks past the aisle",
           "motion": "zoom_out"
         }
       ]
     },
     {
-      "id": "office_cabin_reflex_showdown",
-      "title": "60s Cabin Reflex & Flip",
-      "hook_banner": "Boss table mela twist!",
-      "voice_script": "Office meeting room-la senior manager kovama file-ah table mela thooki erinjaaru. File Monica mukathai nokki parandhuchu—Monica kan imaikkira nerathula right hand-ah fast-aa thooki mid-air-la file-ah catch pannaa! Manager shock aagi ezhundhu nikkuraan, Monica chair-la spin panni avan munnadi single page resignation-ah vachittu, calm-aa walk out pannittaa!",
+      "id": "unjal_swing_music",
+      "title": "Traditional Unjal Swing",
+      "mode": "music_only",
+      "music_style": "soft_melodic_pulse",
+      "hook_banner": "Unjal aattam",
       "scenes": [
         {
-          "shot": "modern glass office cabin, angry 45-year-old manager slamming and flicking a thick file across the table toward Monica seated in a crisp navy shirt",
-          "motion": "pan_left_fast"
-        },
-        {
-          "shot": "mid-air action shot of papers and file flying toward Monica's face as her eyes widen in instant alert reflex",
-          "motion": "zoom_in_fast"
-        },
-        {
-          "shot": "split-second reflex shot: Monica's right arm shooting out with outstretched fingers, catching the flying file an inch from her face, hair snapping with the quick arm motion",
-          "motion": "shake_zoom"
-        },
-        {
-          "shot": "close-up of Monica's hand gripping the file firmly while her gold nose pin and thick eyelashes stand out under bright office lights",
+          "shot": "traditional wooden Unjal swing suspended by brass chains inside a warm sunlit South Indian home veranda, Monica seated gracefully in a silk-cotton saree",
           "motion": "zoom_in"
         },
         {
-          "shot": "manager leaning forward angrily across the desk with both palms down, questioning her loudly",
+          "shot": "dynamic mid-swing motion shot of Monica pushing off with her foot, saree pallu and dark hair flowing back in the breeze",
           "motion": "pan_right_fast"
         },
         {
-          "shot": "Monica swiveling her office chair fast, leaning back with crossed arms and a fearless expression while her colleague watches stunned from the glass door",
-          "motion": "pan_left_fast"
+          "shot": "close-up of Monica's face catching warm light mid-swing, gold nose pin sparkling, serene yet alluring expression",
+          "motion": "zoom_in_fast"
         },
         {
-          "shot": "Monica standing up in one fluid motion, tossing a single sheet onto the desk and turning sharply toward the exit",
-          "motion": "shake_zoom"
-        },
-        {
-          "shot": "tracking shot of Monica striding out through the cabin door with head held high, leaving the manager frozen at the table",
+          "shot": "swing gliding forward toward the camera with soft depth blur and warm evening tones",
           "motion": "zoom_out"
         }
       ]
     },
     {
-      "id": "rooftop_cafe_reflex_catch",
-      "title": "60s Cafe Reflex Catch",
-      "hook_banner": "Glass vizha pogudhu... reflex!",
-      "voice_script": "Rooftop cafe-la pesittu irukkum bodhu waiter tray-oda idichittu glass-ah keela vizha vittaan. Partner-um friend-um reaction kudukkuradhukku munnadi, Monica left hand-ah lightning speed-la keela kondu poi glass-ah udayama catch pannaa! Ellarum shock aaguraanga—Monica oru chinna smirk-oda table-la vachittu game-ah mudichittaa!",
+      "id": "cooking_kitchen_music",
+      "title": "Kitchen Fire & Flip",
+      "mode": "music_only",
+      "music_style": "energetic_percussion",
+      "hook_banner": "Kitchen action mode",
       "scenes": [
         {
-          "shot": "evening rooftop cafe with warm string lights, Monica in a maroon silk kurti sitting with her fiance and a friend when a rushed waiter bumps the table edge",
-          "motion": "zoom_in"
+          "shot": "home kitchen with warm stove flame, Monica in a comfortable cotton top flipping a hot dosa or flatbread in a tawa with a quick wrist flick",
+          "motion": "shake_zoom"
         },
         {
-          "shot": "glass of cold drink tipping over the table edge in mid-fall toward the stone floor, water splashing in the air",
+          "shot": "close-up of steam rising around Monica's face, natural skin texture, gold nose pin and eyelashes clearly visible in warm kitchen light",
           "motion": "zoom_in_fast"
         },
         {
-          "shot": "instantaneous reflex shot: Monica's torso diving slightly forward, left hand darting downward with fingers spread, catching the falling glass mid-air",
-          "motion": "shake_zoom"
-        },
-        {
-          "shot": "close-up of Monica's hand holding the unbroken glass steady while her gold nose pin and fluttering eyelashes catch the warm cafe glow",
-          "motion": "zoom_in"
-        },
-        {
-          "shot": "shocked expressions on the fiance and friend sitting beside her, mouths slightly open in disbelief",
-          "motion": "pan_right_fast"
-        },
-        {
-          "shot": "flustered waiter holding his tray with both hands, bowing apologetically as Monica leans back effortlessly",
+          "shot": "Monica pouring tempering oil into a small ladle with a sizzling splash, sharp eye focus",
           "motion": "pan_left_fast"
         },
         {
-          "shot": "Monica setting the glass down with a sharp click and tilting her head with a playful, teasing gaze toward her partner",
+          "shot": "Monica plating the finished dish and looking up with a proud, playful smile",
+          "motion": "zoom_out"
+        }
+      ]
+    },
+    {
+      "id": "skiing_snow_run_music",
+      "title": "Snow Slope Carving",
+      "mode": "music_only",
+      "music_style": "energetic_percussion",
+      "hook_banner": "Snow slope reflex",
+      "scenes": [
+        {
+          "shot": "bright sunlit snowy mountain slope, Monica wearing a sleek winter ski jacket, snow goggles pushed up on forehead showing her eyes and gold nose pin, skis angled on snow",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "high-speed carving turn shot as Monica leans her body sharply sideways, kicking up a spray of white snow",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "knee-reflex crouch shot of Monica absorbing a bump on the snow trail with balanced arms and determined gaze",
           "motion": "shake_zoom"
         },
         {
-          "shot": "wide cafe shot of Monica laughing lightly while her partner and friend shake their heads amazed by her reflex",
+          "shot": "Monica carving a clean arc down the mountain slope under crisp blue sky",
+          "motion": "zoom_out"
+        }
+      ]
+    },
+    {
+      "id": "cutting_vegetables_dialogue",
+      "title": "Fast Chopping Challenge",
+      "mode": "dialogue",
+      "hook_banner": "Kan kalangaama chop!",
+      "voice_script": "Brother: 'Vengayam vetta vandhaa kanner varume?' Monica: 'Speed-aa vetti paaru, kanne kalangaadhu!'",
+      "scenes": [
+        {
+          "shot": "Monica standing at a kitchen counter with a wooden cutting board, fresh onions, tomatoes, and green chilies, holding a sharp kitchen knife",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "younger brother leaning against the kitchen doorframe grinning doubtfully while holding a plate",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "rapid-motion close-up of Monica's hand chopping vegetables in quick rhythmic strokes on the wooden board",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "Monica sweeping chopped vegetables into a bowl and winking back toward her brother",
+          "motion": "zoom_in_fast"
+        }
+      ]
+    },
+    {
+      "id": "moonlight_terrace_music",
+      "title": "Moonlight Silence",
+      "mode": "music_only",
+      "music_style": "soft_melodic_pulse",
+      "hook_banner": "Nilavu velicham",
+      "scenes": [
+        {
+          "shot": "open rooftop terrace at night under bright silver moonlight, Monica standing near the parapet in a flowing dark-toned kurti, hair blowing softly",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "close-up profile-to-front turn of Monica in cool moonlight, gold nose pin catching a silver glint, thick eyelashes and calm magnetic eyes",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "Monica looking upward toward the moon and night sky with a gentle, reflective expression",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "wide moonlit terrace shot with Monica standing still in quiet night air",
+          "motion": "zoom_out"
+        }
+      ]
+    },
+    {
+      "id": "pets_play_dialogue",
+      "title": "Pet Gang Chaos",
+      "mode": "dialogue",
+      "hook_banner": "Idhu yaaroda gang?",
+      "voice_script": "Friend: 'Monica, pets un pecha kekkuma?' Monica: 'Oru single nod dhaan—ellam line-la varum paaru!'",
+      "scenes": [
+        {
+          "shot": "cozy home living room where Monica sits on the floor surrounded by a playful golden dog and a curious cat",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "friend standing nearby laughing as the dog jumps playfully toward Monica's outstretched hand",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "reflex catch shot of Monica gently catching and steadying the leaping dog with both hands while smiling brightly",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "Monica with the dog resting its chin near her arm and the cat sitting close by, gold nose pin and lashes catching warm room light",
+          "motion": "zoom_in_fast"
+        }
+      ]
+    },
+    {
+      "id": "morning_walk_pet_dog_music",
+      "title": "6 AM Walk With Pet Dog",
+      "mode": "music_only",
+      "music_style": "soft_melodic_pulse",
+      "hook_banner": "6 AM dog walk",
+      "scenes": [
+        {
+          "shot": "quiet tree-lined street at 6 AM in soft morning mist, Monica in comfortable walk wear holding a leash as her energetic pet dog trots ahead",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "quick reflex tug-and-hold shot as the dog spots something and pulls forward while Monica plants her foot and keeps steady balance",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "close-up of Monica smiling warmly in early morning light with natural bare-faced skin, gold nose pin, and eyelashes",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "Monica and her pet dog walking side-by-side down the sunlit avenue",
+          "motion": "zoom_out"
+        }
+      ]
+    },
+    {
+      "id": "just_from_bed_music",
+      "title": "Just Out of Bed",
+      "mode": "music_only",
+      "music_style": "soft_melodic_pulse",
+      "hook_banner": "Ipothaan bed-la irundhu...",
+      "scenes": [
+        {
+          "shot": "bedroom in soft morning light, Monica sitting on the edge of a rumpled bed with messy hair and sleep-heavy eyes, wearing relaxed cotton nightwear",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "Monica stretching both arms up in a full morning stretch, rubbing her eyes lightly as morning light hits her gold nose pin",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "phone alarm ringing beside the bed—Monica's hand snapping out to tap snooze with a sleepy smirk",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "Monica standing up slowly beside the bed, shaking out her hair and starting the day",
+          "motion": "zoom_out"
+        }
+      ]
+    },
+    {
+      "id": "working_with_laptop_dialogue",
+      "title": "Late-Night Laptop Grind",
+      "mode": "dialogue",
+      "hook_banner": "Deadline 10 mins left!",
+      "voice_script": "Teammate: 'Monica, build fail aagiduchaa?' Monica: 'Oru second—indha fix potta green aagidum!'",
+      "scenes": [
+        {
+          "shot": "Monica seated at a desk with an open laptop, screen glow reflecting slightly on her face and glasses/eyelashes in a cozy room",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "fast typing shot of Monica's fingers flying across the laptop keyboard and hitting Enter decisively",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "teammate leaning over from the side looking anxious at the screen",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "Monica leaning back with a confident triumphant grin, gold nose pin catching desk lamp light",
+          "motion": "zoom_in_fast"
+        }
+      ]
+    },
+    {
+      "id": "taking_selfie_music",
+      "title": "Selfie Angle Check",
+      "mode": "music_only",
+      "music_style": "energetic_percussion",
+      "hook_banner": "Selfie pose switch",
+      "scenes": [
+        {
+          "shot": "Monica holding her smartphone out at arm's length for a selfie, tilting her head and shifting angles with playful confidence",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "quick pose snap: Monica pouting playfully and raising one eyebrow with gold nose pin and thick eyelashes in crisp focus",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "Monica switching to a bright, candid laugh mid-selfie in natural daylight",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "Monica lowering the phone and checking the shot with a satisfied smirk",
           "motion": "zoom_out"
         }
       ]
