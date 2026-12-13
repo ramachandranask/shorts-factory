@@ -1,142 +1,130 @@
 {
   "character": {
     "name": "Monica",
-    "trademarks": "tiny sparkling gold nose pin on her left nostril, thick fluttery natural eyelashes, warm medium-brown Indian skin with realistic pores and natural texture",
-    "identity_lock": "Monica, a captivating 24-year-old South Asian woman with warm realistic medium-brown Indian skin, visible natural skin texture, tiny sparkling gold nose pin on her left nostril, thick fluttery eyelashes, expressive dark brown eyes, full natural lips, and long dark wavy hair, candid human realism, shot on 35mm lens, vertical 9:16 framing, natural lighting",
+    "trademarks": "tiny sparkling gold nose pin on her left nostril, thick fluttery natural eyelashes, warm realistic medium-brown South Indian skin with natural pores",
+    "identity_lock": "Monica, a sharp, agile 24-year-old Tamil woman with warm realistic medium-brown Indian skin, visible natural skin texture, tiny sparkling gold nose pin on her left nostril, thick fluttery eyelashes, expressive dark brown eyes, long dark wavy hair whipping with movement, raw action-cinema realism, vertical 9:16 framing, natural skin and sweat details",
     "negative_prompt": "plastic skin, airbrushed, porcelain white skin, Western features, blurry, deformed hands, extra fingers, missing nose pin, cartoon, 3d render, watermark, nudity, explicit"
   },
-  "avatars": [
+  "stories": [
     {
-      "id": "village_monica",
-      "label": "Village Monica",
-      "outfit_and_scene": "wearing a simple handloom cotton half-saree with jasmine flowers tucked in braided hair, standing near a sunlit terracotta village courtyard and coconut trees, warm golden-hour sunlight catching her gold nose pin, playful confident gaze"
+      "id": "chennai_alley_reflex_chase",
+      "title": "60s Alley Reflex & Counter",
+      "hook_banner": "60 SEC ACTION: Reflex test!",
+      "voice_script": "Night eleven manikku Chennai sandhu-la rendu rowdies bag-ah pudunga vandhaanga. Mudhalavan kai neettinaan—Monica oru fraction of a second-la odambai tilt panni avan kai-ah pidichu twist pannaa! Rendavadhu aal mela vandhaan, Monica left leg pivot panni shoulder block koduthu avanai wall-la thallittaa. Adutha three seconds-la bag-ah safe-aa pudichu, hair-ah flip panni, one look-la rendu peraiyum freeze aakkittaa. Reflex na idhaan!",
+      "scenes": [
+        {
+          "shot": "narrow lit Chennai side-street at 11 PM, Monica walking with a sling bag as two aggressive men in dark jackets step out blocking the path ahead",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "first attacker lunging forward with outstretched hand toward Monica's bag, motion lines in air",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "instant reflex shot: Monica's torso snapping sideways, head whipping fast, dark hair flying, left forearm raised in a sharp block while her gold nose pin catches streetlamp light",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "close-up action frame of Monica's hand gripping and twisting the attacker's wrist mid-motion, intense focused eyes and flared eyelashes",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "second man charging in from the side with a raised fist while Monica pivots her back foot and drops her center of gravity into a fighting stance",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "high-impact reflex moment: Monica driving her shoulder and hip forward into the second man, sending him stumbling against a brick wall",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "Monica spinning cleanly on her heel, clutching her bag strap tight against her chest, hair swirling mid-turn",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "dramatic medium-close hero frame of Monica catching her breath with chest rising, chin slightly raised, sharp side-glance with sparkling gold nose pin and thick lashes",
+          "motion": "zoom_out"
+        }
+      ]
     },
     {
-      "id": "wfh_monica",
-      "label": "Work-From-Home Monica",
-      "outfit_and_scene": "wearing an oversized soft cotton kurta and messy bun, sitting cross-legged on a bed with a laptop and filter coffee tumbler, tired yet alluring half-smile looking at camera"
+      "id": "office_cabin_reflex_showdown",
+      "title": "60s Cabin Reflex & Flip",
+      "hook_banner": "Boss table mela twist!",
+      "voice_script": "Office meeting room-la senior manager kovama file-ah table mela thooki erinjaaru. File Monica mukathai nokki parandhuchu—Monica kan imaikkira nerathula right hand-ah fast-aa thooki mid-air-la file-ah catch pannaa! Manager shock aagi ezhundhu nikkuraan, Monica chair-la spin panni avan munnadi single page resignation-ah vachittu, calm-aa walk out pannittaa!",
+      "scenes": [
+        {
+          "shot": "modern glass office cabin, angry 45-year-old manager slamming and flicking a thick file across the table toward Monica seated in a crisp navy shirt",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "mid-air action shot of papers and file flying toward Monica's face as her eyes widen in instant alert reflex",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "split-second reflex shot: Monica's right arm shooting out with outstretched fingers, catching the flying file an inch from her face, hair snapping with the quick arm motion",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "close-up of Monica's hand gripping the file firmly while her gold nose pin and thick eyelashes stand out under bright office lights",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "manager leaning forward angrily across the desk with both palms down, questioning her loudly",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "Monica swiveling her office chair fast, leaning back with crossed arms and a fearless expression while her colleague watches stunned from the glass door",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "Monica standing up in one fluid motion, tossing a single sheet onto the desk and turning sharply toward the exit",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "tracking shot of Monica striding out through the cabin door with head held high, leaving the manager frozen at the table",
+          "motion": "zoom_out"
+        }
+      ]
     },
     {
-      "id": "partner_to_be_monica",
-      "label": "Monica & Her Fiance",
-      "outfit_and_scene": "wearing a sleeveless maroon silk kurti, sitting close beside a bearded 26-year-old Indian man in a casual linen shirt at a cozy rooftop cafe, she leans in whispering with a teasing sideways glance and fluttering eyelashes"
-    },
-    {
-      "id": "friends_gang_monica",
-      "label": "Monica With Friends",
-      "outfit_and_scene": "wearing a fitted denim top and silver bangles, laughing mid-conversation at a crowded street-food stall with two female friends and one male friend holding plates, candid handheld phone-camera vibe"
-    },
-    {
-      "id": "touring_monica",
-      "label": "Traveler Monica",
-      "outfit_and_scene": "wearing a flowy mustard sundress and windblown hair, leaning against a misty mountain viewpoint railing in Munnar with tea plantations behind her, glowing natural skin and bright nose pin"
-    },
-    {
-      "id": "no_makeup_monica",
-      "label": "Zero-Makeup Monica",
-      "outfit_and_scene": "completely bare-faced with zero foundation or lipstick, natural dark circles, raw home-realistic Indian skin texture, thick natural eyelashes and gold nose pin clearly visible, wearing a plain faded cotton t-shirt in natural window light"
-    },
-    {
-      "id": "just_woke_up_monica",
-      "label": "Just-Woke-Up Monica",
-      "outfit_and_scene": "lying on crumpled cotton pillows in morning sunlight, messy bedhead hair falling across her face, sleepy heavy-lidded gaze, wearing a loose cotton camisole, rubbing one eye"
-    },
-    {
-      "id": "night_costume_monica",
-      "label": "Midnight Lounge Monica",
-      "outfit_and_scene": "wearing a sleek burgundy satin nightdress with delicate lace trim, dim warm bedside lamp lighting, hair cascading over one shoulder, lingering eye contact directly into the lens"
-    },
-    {
-      "id": "gym_monica",
-      "label": "Gym Monica",
-      "outfit_and_scene": "wearing a fitted charcoal ribbed tank top and high-waist leggings, light sheen of real sweat on forehead and collarbones, holding a water bottle near dumbbells with a gym trainer blurred behind her"
-    },
-    {
-      "id": "cafeteria_monica",
-      "label": "Cafeteria Monica",
-      "outfit_and_scene": "wearing a pastel kurti and ID lanyard, seated at an office cafeteria table across from a stunned male coworker, leaning forward over cold coffee with a raised eyebrow"
-    },
-    {
-      "id": "lunch_monica",
-      "label": "Lunch-Break Monica",
-      "outfit_and_scene": "wearing a casual printed top, opening a steel tiffin box with homemade rice and curry beside a smiling female coworker, catching the camera with a relatable dramatic expression"
-    },
-    {
-      "id": "boss_monica",
-      "label": "Monica With Her Boss",
-      "outfit_and_scene": "wearing a crisp navy formal shirt, standing inside a glass-walled cabin while a stern 45-year-old boss points at a spreadsheet, Monica gives a deadpan side-eye to the camera"
-    },
-    {
-      "id": "school_monica",
-      "label": "School-Days Monica",
-      "outfit_and_scene": "younger-looking 18-year-old Monica in a neat crisp blue-and-white senior school uniform with two oiled braids, tiny nose pin, sitting at a wooden classroom desk whispering to her benchmate"
-    },
-    {
-      "id": "college_monica",
-      "label": "College-Canteen Monica",
-      "outfit_and_scene": "wearing a sleeveless cotton kurti with jeans and a canvas backpack, sitting on stone steps outside a college building with two friends holding notebooks, confident carefree smirk"
-    },
-    {
-      "id": "best_friends_monica",
-      "label": "Monica & Bestie",
-      "outfit_and_scene": "wearing matching casual oversized tees, sitting on a sofa eating chips late at night with her expressive female best friend, both leaning in shocked at a phone screen"
-    },
-    {
-      "id": "arguing_monica",
-      "label": "Arguing Monica",
-      "outfit_and_scene": "wearing a red cotton top, mid-argument with one hand raised and sharp expressive eyes, facing a defensive young man in a living room, intense realistic emotion"
-    },
-    {
-      "id": "angry_monica",
-      "label": "Furious Monica",
-      "outfit_and_scene": "wearing a black sleeveless top, arms crossed, flared nostrils, intense fiery glare through thick eyelashes, moody dramatic side lighting"
-    },
-    {
-      "id": "exhausted_monica",
-      "label": "Exhausted Monica",
-      "outfit_and_scene": "wearing wrinkled office formals after a long commute, slumped against a wall or chair holding her forehead, messy strands of hair, visibly drained yet strikingly human"
-    },
-    {
-      "id": "frightened_monica",
-      "label": "Scared-At-Night Monica",
-      "outfit_and_scene": "wearing a dark cotton nightgown, wide startled eyes glistening in bluish moonlight near a dimly lit hallway doorway, clutching a shawl tightly"
-    },
-    {
-      "id": "night_city_monica",
-      "label": "Late-Night Balcony Monica",
-      "outfit_and_scene": "wearing a fitted black slip top, leaning on an apartment balcony railing at midnight with blurred city streetlights behind her, soft breeze in her hair, captivating mysterious gaze"
-    },
-    {
-      "id": "morning_walk_monica",
-      "label": "6 AM Walk Monica",
-      "outfit_and_scene": "wearing a breathable track jacket and wired earphones, walking along a tree-lined park path in soft 6 AM mist, fresh dewy skin without makeup, gold nose pin glinting in early sunbeams"
-    }
-  ],
-  "hook_formulas": [
-    {
-      "formula": "Signature Trademark Hook",
-      "hook_text": "Notice the nose pin? Watch closely...",
-      "script_template": "Every time {avatar_label} adjusts that tiny gold nose pin, somebody's secret is already exposed. You didn't even notice the first clue."
-    },
-    {
-      "formula": "Wrong Place, Wrong Time",
-      "hook_text": "Wrong place to test Monica's patience",
-      "script_template": "They thought {avatar_label} wouldn't speak up in front of everyone. One look through those lashes ended the entire room."
-    },
-    {
-      "formula": "One Rule Curiosity Gap",
-      "hook_text": "Monica's 1 rule nobody survives",
-      "script_template": "Never lie when {avatar_label} goes completely quiet and stares at you like this. She already read the whole chat."
-    },
-    {
-      "formula": "Expectation vs Reality",
-      "hook_text": "Looks innocent until she speaks...",
-      "script_template": "Sweet smile, zero makeup, calm voice—and {avatar_label} just roasted three people in four seconds flat."
-    },
-    {
-      "formula": "Spot the Lie",
-      "hook_text": "Who is lying to Monica right now?",
-      "script_template": "Look at the face beside {avatar_label}. One of them is hiding something huge—watch the eyes in the last second."
+      "id": "rooftop_cafe_reflex_catch",
+      "title": "60s Cafe Reflex Catch",
+      "hook_banner": "Glass vizha pogudhu... reflex!",
+      "voice_script": "Rooftop cafe-la pesittu irukkum bodhu waiter tray-oda idichittu glass-ah keela vizha vittaan. Partner-um friend-um reaction kudukkuradhukku munnadi, Monica left hand-ah lightning speed-la keela kondu poi glass-ah udayama catch pannaa! Ellarum shock aaguraanga—Monica oru chinna smirk-oda table-la vachittu game-ah mudichittaa!",
+      "scenes": [
+        {
+          "shot": "evening rooftop cafe with warm string lights, Monica in a maroon silk kurti sitting with her fiance and a friend when a rushed waiter bumps the table edge",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "glass of cold drink tipping over the table edge in mid-fall toward the stone floor, water splashing in the air",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "instantaneous reflex shot: Monica's torso diving slightly forward, left hand darting downward with fingers spread, catching the falling glass mid-air",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "close-up of Monica's hand holding the unbroken glass steady while her gold nose pin and fluttering eyelashes catch the warm cafe glow",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "shocked expressions on the fiance and friend sitting beside her, mouths slightly open in disbelief",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "flustered waiter holding his tray with both hands, bowing apologetically as Monica leans back effortlessly",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "Monica setting the glass down with a sharp click and tilting her head with a playful, teasing gaze toward her partner",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "wide cafe shot of Monica laughing lightly while her partner and friend shake their heads amazed by her reflex",
+          "motion": "zoom_out"
+        }
+      ]
     }
   ]
 }
