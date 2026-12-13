@@ -8,6 +8,7 @@ import subprocess
 import time
 import urllib.parse
 import wave
+from PIL import Image, ImageDraw, ImageFont
 import requests
 import edge_tts
 from google.oauth2.credentials import Credentials
@@ -43,33 +44,99 @@ def pick_episode():
     return data["character"], episode
 
 
-def fetch_scene_image(prompt, output_path):
-    encoded = urllib.parse.quote(prompt)
-    models = ["flux", "turbo"]
+def create_fallback_scene_image(title, shot_text, scene_index, output_path):
+    """Generates a 1080x1920 fallback frame when external image APIs fail."""
+    width, height = 1080, 1920
+    palettes = [
+        ((24, 18, 42), (180, 58, 92), (255, 209, 102)),
+        ((15, 36, 38), (42, 138, 127), (255, 224, 130)),
+        ((42, 20, 24), (196, 82, 48), (255, 214, 102)),
+        ((20, 24, 48), (92, 76, 178), (244, 194, 194)),
+    ]
+    top_c, mid_c, accent = palettes[scene_index % len(palettes)]
 
-    for attempt in range(3):
-        model = models[min(attempt, len(models) - 1)]
-        seed = random.randint(1, 999999)
-        url = (
-            f"https://image.pollinations.ai/prompt/{encoded}"
-            f"?width=1080&height=1920&model={model}&nologo=true&seed={seed}"
+    img = Image.new("RGB", (width, height), top_c)
+    draw = ImageDraw.Draw(img)
+
+    for y in range(height):
+        ratio = y / height
+        r = int(top_c[0] * (1 - ratio) + mid_c[0] * ratio)
+        g = int(top_c[1] * (1 - ratio) + mid_c[1] * ratio)
+        b = int(top_c[2] * (1 - ratio) + mid_c[2] * ratio)
+        draw.line([(0, y), (width, y)], fill=(r, g, b))
+
+    draw.rectangle([60, 120, width - 60, height - 120], outline=accent, width=4)
+
+    try:
+        font_lg = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 52)
+        font_md = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 36)
+    except Exception:
+        font_lg = ImageFont.load_default()
+        font_md = ImageFont.load_default()
+
+    draw.text((110, 220), f"MONICA | SCENE {scene_index + 1}", fill=accent, font=font_lg)
+    draw.text((110, 300), title[:42], fill=(255, 255, 255), font=font_md)
+
+    words = shot_text.split()
+    lines = []
+    cur = []
+    for w in words:
+        cur.append(w)
+        if len(" ".join(cur)) > 34:
+            lines.append(" ".join(cur[:-1]))
+            cur = [w]
+    if cur:
+        lines.append(" ".join(cur))
+
+    y_pos = 560
+    for line in lines[:10]:
+        draw.text((110, y_pos), line, fill=(245, 245, 245), font=font_md)
+        y_pos += 54
+
+    draw.text(
+        (110, height - 240),
+        "Gold Nose Pin | Lashes | Reflex Action",
+        fill=accent,
+        font=font_md,
+    )
+    img.save(output_path, "JPEG", quality=90)
+    print(f"Created fallback frame: {output_path}")
+
+
+def fetch_scene_image(prompt, output_path, title="", shot_text="", scene_index=0):
+    encoded = urllib.parse.quote(prompt)
+    api_key = os.environ.get("POLLINATIONS_API_KEY", "").strip()
+    headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
+
+    endpoints = []
+    if api_key:
+        endpoints.append(
+            f"https://gen.pollinations.ai/image/{encoded}?width=1080&height=1920&model=flux&nologo=true"
         )
+    endpoints.append(
+        f"https://image.pollinations.ai/prompt/{encoded}?width=1080&height=1920&model=flux&nologo=true"
+    )
+    endpoints.append(
+        f"https://image.pollinations.ai/prompt/{encoded}?width=1080&height=1920&model=turbo&nologo=true"
+    )
+
+    for attempt, base_url in enumerate(endpoints, start=1):
+        seed = random.randint(1, 999999)
+        url = f"{base_url}&seed={seed}"
         try:
-            print(f"Generating {output_path} (attempt {attempt + 1}, model={model})...")
-            resp = requests.get(url, timeout=120)
-            if (
-                resp.status_code == 200
-                and "image" in resp.headers.get("Content-Type", "")
-                and len(resp.content) > 15000
-            ):
+            print(f"Generating {output_path} (attempt {attempt}/{len(endpoints)})...")
+            resp = requests.get(url, headers=headers, timeout=60)
+            content_type = resp.headers.get("Content-Type", "")
+            if resp.status_code == 200 and "image" in content_type and len(resp.content) > 15000:
                 with open(output_path, "wb") as f:
                     f.write(resp.content)
                 return
+            print(f"Image response skipped: status={resp.status_code}, type={content_type}, bytes={len(resp.content)}")
         except Exception as e:
-            print(f"Fetch error for {output_path}: {e}")
+            print(f"Fetch error on attempt {attempt}: {e}")
         time.sleep(2)
 
-    raise RuntimeError(f"Failed to generate {output_path}")
+    create_fallback_scene_image(title, shot_text, scene_index, output_path)
 
 
 def generate_music_track(duration_sec, style="energetic_percussion", output_path="music.wav"):
@@ -315,7 +382,13 @@ if __name__ == "__main__":
             f"prominent focus on {char['trademarks']}, "
             f"natural physical motion and reflexes, zero beauty filter"
         )
-        fetch_scene_image(full_prompt, img_name)
+        fetch_scene_image(
+            full_prompt,
+            img_name,
+            title=ep["title"],
+            shot_text=sc["shot"],
+            scene_index=i,
+        )
         scene_imgs.append(img_name)
         motions.append(sc["motion"])
 
