@@ -22,7 +22,6 @@ def pick_episode():
     with open(CONFIG_FILE, "r", encoding="utf-8") as f:
         raw_text = f.read()
 
-    # Strip raw ASCII control characters (newlines/tabs/hidden chars) so JSON parses reliably
     sanitized_text = "".join(ch if ord(ch) >= 32 else " " for ch in raw_text)
     data = json.loads(sanitized_text)
 
@@ -240,7 +239,7 @@ def build_movie(
     ]
 
     if show_subtitles and subtitle_text:
-        chunks = split_captions(subtitle_text, num_scenes)
+        chunks = split_captions(subtitle_text, num_chunks=num_scenes)
         for idx, chunk in enumerate(chunks):
             start_t = idx * scene_dur
             end_t = (idx + 1) * scene_dur
@@ -310,4 +309,45 @@ if __name__ == "__main__":
     scene_imgs = []
     motions = []
     for i, sc in enumerate(ep["scenes"]):
-        img_name =
+        img_name = f"scene_{i}.jpg"
+        full_prompt = (
+            f"{char['identity_lock']}, {sc['shot']}, "
+            f"prominent focus on {char['trademarks']}, "
+            f"natural physical motion and reflexes, zero beauty filter"
+        )
+        fetch_scene_image(full_prompt, img_name)
+        scene_imgs.append(img_name)
+        motions.append(sc["motion"])
+
+    shutil.copy(scene_imgs[min(2, len(scene_imgs) - 1)], "monica.jpg")
+
+    if ep["mode"] == "music_only":
+        target_len = 60.0
+        generate_music_track(
+            target_len,
+            style=ep.get("music_style", "energetic_percussion"),
+            output_path="music.wav",
+        )
+        audio_file = "music.wav"
+        subtitle_text = ""
+        show_subs = False
+    else:
+        asyncio.run(generate_dialogue_voice(ep["voice_script"], "voice.mp3"))
+        audio_file = "voice.mp3"
+        subtitle_text = ep["voice_script"]
+        show_subs = True
+
+    build_movie(
+        scene_imgs,
+        motions,
+        audio_file,
+        ep["hook_banner"],
+        subtitle_text,
+        show_subs,
+        "short.mp4",
+    )
+    upload_youtube(
+        "short.mp4",
+        f"{ep['hook_banner']} | {ep['title']} #Monica #Shorts",
+        f"{ep['title']} - Monica #Monica #Shorts #Cinema #Trending",
+    )
