@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main || true
           git add -f used_avatars.json monica.jpg
           git diff --staged --quiet || git commit -m "chore: update action episode state and Monica preview"
+          git pull --rebase -X ours origin main
           git push
