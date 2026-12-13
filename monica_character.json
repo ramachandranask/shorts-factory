@@ -52,7 +52,7 @@
       "title": "Paddy Field Banter",
       "mode": "dialogue",
       "hook_banner": "Vayal-la oru twist!",
-      "voice_script": "Farmer Anna: 'Monica, unakku nattu naduvum theriyuma?' Monica: 'Paathukitte iru anna, unna vida vegamaa mudikkiren!' Farmer Anna: 'Saridhaan, speed-ah kaattu paappom!' Monica: 'Indha paarunga—oru row-ve mudichitten!'",
+      "voice_script": "Farmer Anna: 'Monica, unakku nattu naduvum theriyuma?' Monica: 'Paathukitte iru anna, unna vida vegamaa mudikkiren!' Farmer Anna: 'Saridhaan, speed-ah kaattu paappom!' Monica: 'Indha paarunga - oru row-ve mudichitten!'",
       "scenes": [
         {
           "shot": "lush green paddy field in Tamil Nadu under morning sun, Monica in a rolled-sleeve cotton shirt and mud-splashed hem standing beside an older male farmer",
@@ -93,7 +93,7 @@
       "title": "School Bench Last-Minute Escape",
       "mode": "dialogue",
       "hook_banner": "Bell adichiduchu! Homework!",
-      "voice_script": "Benchmate: 'Monica, teacher varraanga! Notebook enga?' Monica: 'Relax ma, ippo dhaan last line ezhudhi mudichen!' Benchmate: 'Ayyo, footsteps kekkudhu!' Monica: 'Done! Page close pannitten—ippadi ukkaaru!'",
+      "voice_script": "Benchmate: 'Monica, teacher varraanga! Notebook enga?' Monica: 'Relax ma, ippo dhaan last line ezhudhi mudichen!' Benchmate: 'Ayyo, footsteps kekkudhu!' Monica: 'Done! Page close pannitten - ippadi ukkaaru!'",
       "scenes": [
         {
           "shot": "17-year-old school-age Monica in a crisp blue-and-white senior school uniform with two oiled braids and tiny nose pin, sitting at a wooden classroom desk",
@@ -198,7 +198,7 @@
           "motion": "pan_right_fast"
         },
         {
-          "shot": "reflex dodge shot as a tiny oil droplet pops—Monica blinking and tilting her head back sharply with a grin",
+          "shot": "reflex dodge shot as a tiny oil droplet pops, Monica blinking and tilting her head back sharply with a grin",
           "motion": "shake_zoom"
         },
         {
@@ -257,7 +257,7 @@
       "title": "Fast Chopping Challenge",
       "mode": "dialogue",
       "hook_banner": "Kan kalangaama chop!",
-      "voice_script": "Brother: 'Vengayam vetta vandhaa kanner varume?' Monica: 'Speed-aa vetti paaru, kanne kalangaadhu!' Brother: 'Nijamava? Paappom!' Monica: 'Mudinjiduchu bro—oru drop kooda kanner illa!'",
+      "voice_script": "Brother: 'Vengayam vetta vandhaa kanner varume?' Monica: 'Speed-aa vetti paaru, kanne kalangaadhu!' Brother: 'Nijamava? Paappom!' Monica: 'Mudinjiduchu bro - oru drop kooda kanner illa!'",
       "scenes": [
         {
           "shot": "Monica standing at a kitchen counter with a wooden cutting board, fresh onions, tomatoes, and green chilies, holding a kitchen knife",
@@ -317,7 +317,7 @@
           "motion": "pan_right_fast"
         },
         {
-          "shot": "sudden breeze rustling her dupatta—Monica turning her head quickly with a slight, mysterious smile",
+          "shot": "sudden breeze rustling her dupatta, Monica turning her head quickly with a slight, mysterious smile",
           "motion": "shake_zoom"
         },
         {
@@ -339,7 +339,7 @@
       "title": "Pet Gang Chaos",
       "mode": "dialogue",
       "hook_banner": "Idhu yaaroda gang?",
-      "voice_script": "Friend: 'Monica, pets un pecha kekkuma?' Monica: 'Oru single nod dhaan—ellam line-la varum paaru!' Friend: 'Haha, ippo jump pannudhe!' Monica: 'Sit! Good boy—paathiya, instant-aa ukkaandhuttan!'",
+      "voice_script": "Friend: 'Monica, pets un pecha kekkuma?' Monica: 'Oru single nod dhaan - ellam line-la varum paaru!' Friend: 'Haha, ippo jump pannudhe!' Monica: 'Sit! Good boy - paathiya, instant-aa ukkaandhuttan!'",
       "scenes": [
         {
           "shot": "cozy home living room where Monica sits on the floor surrounded by a playful golden dog and a curious cat",
@@ -362,7 +362,7 @@
           "motion": "pan_left_fast"
         },
         {
-          "shot": "Monica giving a single sharp nod and hand signal—the dog sits neatly on command",
+          "shot": "Monica giving a single sharp nod and hand signal, the dog sits neatly on command",
           "motion": "shake_zoom"
         },
         {
@@ -436,7 +436,7 @@
           "motion": "pan_right_fast"
         },
         {
-          "shot": "phone buzzing on the nightstand—Monica's hand snapping out in a quick sleepy reflex to silence it",
+          "shot": "phone buzzing on the nightstand, Monica's hand snapping out in a quick sleepy reflex to silence it",
           "motion": "shake_zoom"
         },
         {
@@ -462,7 +462,7 @@
       "title": "Late-Night Laptop Grind",
       "mode": "dialogue",
       "hook_banner": "Deadline 10 mins left!",
-      "voice_script": "Teammate: 'Monica, build fail aagiduchaa?' Monica: 'Oru second—indha fix potta green aagidum!' Teammate: 'Time mudiyapogudhu Monica!' Monica: 'Enter adichitten—paaru, all green!'",
+      "voice_script": "Teammate: 'Monica, build fail aagiduchaa?' Monica: 'Oru second - indha fix potta green aagidum!' Teammate: 'Time mudiyapogudhu Monica!' Monica: 'Enter adichitten - paaru, all green!'",
       "scenes": [
         {
           "shot": "Monica seated at a desk with an open laptop, screen light illuminating her face, gold nose pin, and eyelashes in a cozy room",
@@ -507,4 +507,201 @@
       "scenes": [
         {
           "shot": "Monica holding her smartphone out at arm's length for a selfie, tilting her head and testing the camera angle",
-          "motion": "zoom
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "quick pose snap: Monica shifting her chin angle and flashing a playful smirk, gold nose pin and lashes sharp",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "Monica swinging the phone slightly to the left for a side-angle shot with hair moving",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "close-up selfie angle of Monica raising one eyebrow with confident attitude",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "Monica switching to a bright, candid laugh mid-selfie in natural light",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "quick pose switch as Monica tilts her head the other way and pouts playfully",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "Monica tapping the shutter and lowering the phone slightly with a satisfied grin",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "medium shot of Monica checking her selfie with a confident, relaxed expression",
+          "motion": "zoom_out"
+        }
+      ]
+    },
+    {
+      "id": "monsoon_rain_street_music",
+      "title": "Sudden Monsoon Downpour",
+      "mode": "music_only",
+      "music_style": "energetic_percussion",
+      "hook_banner": "Dhidhir mazhai! Reflex!",
+      "scenes": [
+        {
+          "shot": "sudden heavy rain pouring over an outdoor street, Monica in a wet cotton kurti standing with raindrops hitting her face and shoulders, gold nose pin shining",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "quick reflex dodge as a passing car splashes muddy water, Monica sidestepping fast with raised hand and flying hair",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "close-up of rain droplets beading on Monica's realistic Indian skin, eyelashes wet and parted, dark eyes gleaming",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "Monica whipping her head back and flicking rainwater off her hair and face in a sharp motion",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "Monica dashing briskly across a rain-slicked road toward a covered shop awning with agile footwork",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "Monica ducking smoothly under the shelter edge and shaking out her wet dupatta",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "close-up of Monica laughing freely in the rain spray with a fearless, alive expression",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "wide rainy street scene of Monica standing under the awning watching rain fall across wet pavement",
+          "motion": "zoom_out"
+        }
+      ]
+    },
+    {
+      "id": "gym_workout_reflex_dialogue",
+      "title": "Gym Set & Trainer Check",
+      "mode": "dialogue",
+      "hook_banner": "Gym-la heavy rep!",
+      "voice_script": "Trainer: 'Monica, last five reps - mudiyumaa?' Monica: 'Paaru, form break aagaama mudikkiren!' Trainer: 'Super speed Monica!' Monica: 'Set over! Next weight kondu vaa paappom!'",
+      "scenes": [
+        {
+          "shot": "modern gym floor with dumbbells and mirrors, Monica in a fitted charcoal ribbed tank top and leggings gripping dumbbells with focused posture",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "gym trainer standing beside her counting reps with an encouraging nod",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "dynamic shoulder-press reflex shot as Monica drives both dumbbells upward with controlled power and light sweat sheen",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "close-up of Monica's determined eyes, thick eyelashes, and gold nose pin catching bright gym lights mid-rep",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "side-angle action shot of Monica lowering the weights smoothly and snapping into the next rep without losing balance",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "trainer nodding in surprise at her steady stamina and clean form",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "Monica racking the dumbbells with a sharp click and wiping her brow with a towel",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "gym floor shot of Monica catching her breath with a confident smirk and water bottle nearby",
+          "motion": "zoom_out"
+        }
+      ]
+    },
+    {
+      "id": "wedding_function_entry_dialogue",
+      "title": "Wedding Mandapam Entrance",
+      "mode": "dialogue",
+      "hook_banner": "Kalyana mandapam entry!",
+      "voice_script": "Cousin: 'Monica, ellarum unna dhaan paakkuraanga!' Monica: 'Sari dhaan - oru smile-la half crowd-ah kaali pannidalam!' Cousin: 'Ayyo, groom side-um paakkuraanga!' Monica: 'Vittu thallu - entry semma mass-aa irukku!'",
+      "scenes": [
+        {
+          "shot": "grand South Indian wedding hall decorated with marigold garlands and warm lights, Monica entering in a rich emerald silk saree with gold jewelry and jasmine flowers",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "excited female cousin walking beside Monica whispering and nudging her arm",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "close-up of Monica's face in warm festive lighting, gold nose pin sparkling, thick eyelashes and confident gaze turning heads",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "quick saree-pallu reflex catch as someone steps near the hem, Monica flicking the silk pallu smoothly over her forearm",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "wedding guests and relatives turning their heads to watch Monica walk down the aisle",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "Monica spinning slightly to greet a family elder with folded hands and a bright smile",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "sharp playful head-tilt and knowing smirk from Monica as she steps near the stage",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "wide festive wedding hall shot of Monica standing radiant amid lights and guests",
+          "motion": "zoom_out"
+        }
+      ]
+    },
+    {
+      "id": "night_drive_highway_music",
+      "title": "Midnight Highway Drive",
+      "mode": "music_only",
+      "music_style": "soft_melodic_pulse",
+      "hook_banner": "Midnight highway drive",
+      "scenes": [
+        {
+          "shot": "nighttime highway drive inside a car cabin, Monica in the driver or passenger seat with soft dashboard glow and streetlights streaking outside the window",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "close-up of Monica's face illuminated by warm dash lights and passing lamps, gold nose pin and thick eyelashes clearly visible",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "quick steering/reflex turn shot as bright oncoming headlights sweep across the cabin, Monica adjusting posture smoothly",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "side window shot of blurred night highway lights rushing past while Monica's dark hair moves in the breeze",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "Monica glancing sideways toward the window with a calm, mysterious late-night expression",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "Monica tapping the car audio control with a quick finger movement as night lights flicker",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "close-up of Monica's expressive dark eyes and subtle nose-pin glint in low-light highway glow",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "wide night-drive cabin shot cruising down a quiet lit road late at night",
+          "motion": "zoom_out"
+        }
+      ]
+    }
+  ]
+}
