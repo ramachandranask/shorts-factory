@@ -4,6 +4,7 @@ import json
 import math
 import os
 import random
+import re
 import shutil
 import subprocess
 import time
@@ -181,12 +182,33 @@ def generate_music_track(duration_sec, style="energetic_percussion", output_path
         wav_file.writeframes(frames)
 
 
+def soften_speech_script(text):
+    # Break sentences into shorter, sweeter phrases with natural breath pauses
+    cleaned = " ".join(text.split())
+    parts = re.split(r"(?<=[.!?])\s+", cleaned)
+    soft_parts = []
+    for p in parts:
+        p = p.strip()
+        if not p:
+            continue
+        # Add a gentle pause before dramatic/playful clauses
+        p = re.sub(r",\s*", "... ", p)
+        soft_parts.append(p)
+    return " .. ".join(soft_parts)
+
+
 async def generate_dialogue_voice(text, output_path="voice.mp3"):
+    # Use Indian English NeerjaNeural for non-Tamil lines, PallaviNeural when Tamil script is present
+    has_tamil = bool(re.search(r"[\u0B80-\u0BFF]", text))
+    voice_name = "ta-IN-PallaviNeural" if has_tamil else "en-IN-NeerjaNeural"
+    sweet_text = soften_speech_script(text)
+
     communicate = edge_tts.Communicate(
-        text=text,
-        voice="ta-IN-PallaviNeural",
-        rate="+0%",
-        pitch="-2Hz",
+        text=sweet_text,
+        voice=voice_name,
+        rate="-10%",
+        pitch="-4Hz",
+        volume="-5%",
     )
     await communicate.save(output_path)
 
