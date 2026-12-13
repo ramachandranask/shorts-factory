@@ -1,135 +1,114 @@
 {
   "character": {
     "name": "Monica",
-    "trademarks": "tiny sparkling gold nose pin on her left nostril, thick fluttery natural eyelashes, warm medium-brown Indian skin with realistic pores and natural texture, subtle beauty mark near lower lip",
-    "identity_lock": "Monica, a captivating 24-year-old South Asian woman with warm realistic medium-brown Indian skin, visible natural skin texture, tiny sparkling gold nose pin on her left nostril, thick fluttery eyelashes, expressive dark brown bedroom eyes, full natural lips, and long dark wavy hair, candid human realism, shot on 35mm lens, vertical 9:16 framing, natural lighting",
+    "trademarks": "tiny sparkling gold nose pin on her left nostril, thick fluttery natural eyelashes, warm medium-brown Indian skin with realistic pores and natural texture",
+    "identity_lock": "Monica, a captivating 24-year-old South Asian woman with warm realistic medium-brown Indian skin, visible natural skin texture, tiny sparkling gold nose pin on her left nostril, thick fluttery eyelashes, expressive dark brown eyes, full natural lips, and long dark wavy hair, candid human realism, shot on 35mm lens, vertical 9:16 framing, natural lighting",
     "negative_prompt": "plastic skin, airbrushed, porcelain white skin, Western features, blurry, deformed hands, extra fingers, missing nose pin, cartoon, 3d render, watermark, nudity, explicit"
   },
   "avatars": [
     {
       "id": "village_monica",
       "label": "Village Monica",
-      "cast": "solo with distant village elders",
       "outfit_and_scene": "wearing a simple handloom cotton half-saree with jasmine flowers tucked in braided hair, standing near a sunlit terracotta village courtyard and coconut trees, warm golden-hour sunlight catching her gold nose pin, playful confident gaze"
     },
     {
       "id": "wfh_monica",
       "label": "Work-From-Home Monica",
-      "cast": "solo",
       "outfit_and_scene": "wearing an oversized soft cotton kurta and messy bun, sitting cross-legged on a bed with a laptop and filter coffee tumbler, tired yet alluring half-smile looking at camera"
     },
     {
       "id": "partner_to_be_monica",
       "label": "Monica & Her Fiance",
-      "cast": "Monica + handsome Indian partner-to-be",
       "outfit_and_scene": "wearing a sleeveless maroon silk kurti, sitting close beside a bearded 26-year-old Indian man in a casual linen shirt at a cozy rooftop cafe, she leans in whispering with a teasing sideways glance and fluttering eyelashes"
     },
     {
       "id": "friends_gang_monica",
       "label": "Monica With Friends",
-      "cast": "Monica + 3 college/work friends",
       "outfit_and_scene": "wearing a fitted denim top and silver bangles, laughing mid-conversation at a crowded street-food stall with two female friends and one male friend holding plates, candid handheld phone-camera vibe"
     },
     {
       "id": "touring_monica",
       "label": "Traveler Monica",
-      "cast": "solo",
-      "outfit_and_scene": "wearing a flowy mustard sundress and windblown hair, leaning against a misty mountain viewpoint railing in Munnar/Ooty with tea plantations behind her, glowing natural skin and bright nose pin"
+      "outfit_and_scene": "wearing a flowy mustard sundress and windblown hair, leaning against a misty mountain viewpoint railing in Munnar with tea plantations behind her, glowing natural skin and bright nose pin"
     },
     {
       "id": "no_makeup_monica",
       "label": "Zero-Makeup Monica",
-      "cast": "solo",
       "outfit_and_scene": "completely bare-faced with zero foundation or lipstick, natural dark circles, raw home-realistic Indian skin texture, thick natural eyelashes and gold nose pin clearly visible, wearing a plain faded cotton t-shirt in natural window light"
     },
     {
       "id": "just_woke_up_monica",
       "label": "Just-Woke-Up Monica",
-      "cast": "solo",
-      "outfit_and_scene": "lying on crumpled cotton pillows in morning sunlight, messy bedhead hair falling across her face, sleepy heavy-lidded seductive gaze, wearing a loose cotton camisole, rubbing one eye"
+      "outfit_and_scene": "lying on crumpled cotton pillows in morning sunlight, messy bedhead hair falling across her face, sleepy heavy-lidded gaze, wearing a loose cotton camisole, rubbing one eye"
     },
     {
       "id": "night_costume_monica",
       "label": "Midnight Lounge Monica",
-      "cast": "solo",
-      "outfit_and_scene": "wearing a sleek burgundy satin nightdress with delicate lace trim, dim warm bedside lamp lighting, hair cascading over one shoulder, lingering sultry eye contact directly into the lens"
+      "outfit_and_scene": "wearing a sleek burgundy satin nightdress with delicate lace trim, dim warm bedside lamp lighting, hair cascading over one shoulder, lingering eye contact directly into the lens"
     },
     {
       "id": "gym_monica",
       "label": "Gym Monica",
-      "cast": "Monica + background gym trainer",
       "outfit_and_scene": "wearing a fitted charcoal ribbed tank top and high-waist leggings, light sheen of real sweat on forehead and collarbones, holding a water bottle near dumbbells with a gym trainer blurred behind her"
     },
     {
       "id": "cafeteria_monica",
       "label": "Cafeteria Monica",
-      "cast": "Monica + coworker",
       "outfit_and_scene": "wearing a pastel kurti and ID lanyard, seated at an office cafeteria table across from a stunned male coworker, leaning forward over cold coffee with a raised eyebrow"
     },
     {
       "id": "lunch_monica",
       "label": "Lunch-Break Monica",
-      "cast": "Monica + female colleague",
       "outfit_and_scene": "wearing a casual printed top, opening a steel tiffin box with homemade rice and curry beside a smiling female coworker, catching the camera with a relatable dramatic expression"
     },
     {
       "id": "boss_monica",
       "label": "Monica With Her Boss",
-      "cast": "Monica + strict middle-aged manager",
       "outfit_and_scene": "wearing a crisp navy formal shirt, standing inside a glass-walled cabin while a stern 45-year-old boss points at a spreadsheet, Monica gives a deadpan side-eye to the camera"
     },
     {
       "id": "school_monica",
       "label": "School-Days Monica",
-      "cast": "Monica + school benchmate",
       "outfit_and_scene": "younger-looking 18-year-old Monica in a neat crisp blue-and-white senior school uniform with two oiled braids, tiny nose pin, sitting at a wooden classroom desk whispering to her benchmate"
     },
     {
       "id": "college_monica",
       "label": "College-Canteen Monica",
-      "cast": "Monica + 2 college classmates",
       "outfit_and_scene": "wearing a sleeveless cotton kurti with jeans and a canvas backpack, sitting on stone steps outside a college building with two friends holding notebooks, confident carefree smirk"
     },
     {
       "id": "best_friends_monica",
       "label": "Monica & Bestie",
-      "cast": "Monica + female best friend",
       "outfit_and_scene": "wearing matching casual oversized tees, sitting on a sofa eating chips late at night with her expressive female best friend, both leaning in shocked at a phone screen"
     },
     {
       "id": "arguing_monica",
       "label": "Arguing Monica",
-      "cast": "Monica + partner/friend",
       "outfit_and_scene": "wearing a red cotton top, mid-argument with one hand raised and sharp expressive eyes, facing a defensive young man in a living room, intense realistic emotion"
     },
     {
       "id": "angry_monica",
       "label": "Furious Monica",
-      "cast": "solo",
       "outfit_and_scene": "wearing a black sleeveless top, arms crossed, flared nostrils, intense fiery glare through thick eyelashes, moody dramatic side lighting"
     },
     {
       "id": "exhausted_monica",
       "label": "Exhausted Monica",
-      "cast": "solo",
       "outfit_and_scene": "wearing wrinkled office formals after a long commute, slumped against a wall or chair holding her forehead, messy strands of hair, visibly drained yet strikingly human"
     },
     {
       "id": "frightened_monica",
       "label": "Scared-At-Night Monica",
-      "cast": "solo",
       "outfit_and_scene": "wearing a dark cotton nightgown, wide startled eyes glistening in bluish moonlight near a dimly lit hallway doorway, clutching a shawl tightly"
     },
     {
       "id": "night_city_monica",
       "label": "Late-Night Balcony Monica",
-      "cast": "solo",
       "outfit_and_scene": "wearing a fitted black slip top, leaning on an apartment balcony railing at midnight with blurred city streetlights behind her, soft breeze in her hair, captivating mysterious gaze"
     },
     {
       "id": "morning_walk_monica",
       "label": "6 AM Walk Monica",
-      "cast": "Monica + morning walkers in background",
       "outfit_and_scene": "wearing a breathable track jacket and wired earphones, walking along a tree-lined park path in soft 6 AM mist, fresh dewy skin without makeup, gold nose pin glinting in early sunbeams"
     }
   ],
