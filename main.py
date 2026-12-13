@@ -19,6 +19,15 @@ from googleapiclient.http import MediaFileUpload
 CONFIG_FILE = "monica_character.json"
 STATE_FILE = "used_avatars.json"
 
+MONICA_CAPTIVATING_LOCK = (
+    "Ultra-captivating 24-year-old South Indian woman Monica, magnetic screen presence, "
+    "striking expressive dark kohl-lined eyes with long curled eyelashes and bright catchlights, "
+    "sculpted cheekbones, radiant warm wheatish-dusky South Indian skin, "
+    "tiny sparkling gold nose pin on her left nostril, luscious natural lips with a confident teasing half-smile, "
+    "glossy dark wavy hair framing her face, cinematic 85mm close-up portrait lighting, "
+    "dramatic golden rim light, sharp focus on her face, South Indian cinema lead actress aura"
+)
+
 
 def pick_episode():
     with open(CONFIG_FILE, "r", encoding="utf-8") as f:
@@ -120,7 +129,7 @@ def fetch_scene_image(prompt, output_path, title="", shot_text="", scene_index=0
         }
         payload = {
             "prompt": prompt[:2048],
-            "steps": 4,
+            "steps": 6,
         }
         for attempt in range(1, 3):
             try:
@@ -183,7 +192,6 @@ def generate_music_track(duration_sec, style="energetic_percussion", output_path
 
 
 def soften_speech_script(text):
-    # Break sentences into shorter, sweeter phrases with natural breath pauses
     cleaned = " ".join(text.split())
     parts = re.split(r"(?<=[.!?])\s+", cleaned)
     soft_parts = []
@@ -191,14 +199,12 @@ def soften_speech_script(text):
         p = p.strip()
         if not p:
             continue
-        # Add a gentle pause before dramatic/playful clauses
         p = re.sub(r",\s*", "... ", p)
         soft_parts.append(p)
     return " .. ".join(soft_parts)
 
 
 async def generate_dialogue_voice(text, output_path="voice.mp3"):
-    # Use Indian English NeerjaNeural for non-Tamil lines, PallaviNeural when Tamil script is present
     has_tamil = bool(re.search(r"[\u0B80-\u0BFF]", text))
     voice_name = "ta-IN-PallaviNeural" if has_tamil else "en-IN-NeerjaNeural"
     sweet_text = soften_speech_script(text)
@@ -446,11 +452,11 @@ if __name__ == "__main__":
         img_name = f"scene_{i}.jpg"
         group_hint = ""
         if "TRAIN" in test_name or "GROUP" in test_name or "FACE-OFF" in test_name:
-            group_hint = ", surrounded by fellow train commuters playing a fast group game together"
+            group_hint = ", with fellow train commuters reacting in the background"
         full_prompt = (
-            f"{char['identity_lock']}, {sc['shot']}{group_hint}, "
-            f"prominent focus on {char['trademarks']}, "
-            f"natural everyday action, zero beauty filter"
+            f"{MONICA_CAPTIVATING_LOCK}, {char['identity_lock']}, "
+            f"medium close-up cinematic shot of Monica {sc['shot']}{group_hint}, "
+            f"vivid cinema color grading, shallow depth of field, unforgettable screen charisma"
         )
         got_ai = fetch_scene_image(
             full_prompt,
