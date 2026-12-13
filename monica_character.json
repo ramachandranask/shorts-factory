@@ -215,4 +215,296 @@
       "id": "skiing_snow_run_music",
       "title": "Snow Slope Carving",
       "mode": "music_only",
-      "music_style": "energetic_
+      "music_style": "energetic_percussion",
+      "hook_banner": "Snow slope reflex",
+      "scenes": [
+        {
+          "shot": "bright sunlit snowy mountain slope, Monica in a fitted winter ski jacket with snow goggles pushed up on forehead showing her eyes and gold nose pin",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "Monica pushing off with ski poles and accelerating down the white slope under crisp blue sky",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "high-speed carving turn shot as Monica leans her body sharply sideways, kicking up white snow spray",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "knee-reflex crouch shot of Monica absorbing a snow bump with balanced arms and sharp focused eyes",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "Monica weaving left through fresh powder snow with dynamic torso lean",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "close-up action frame of Monica's face with cold-kissed cheeks, fluttering lashes, and sparkling gold nose pin",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "quick balance recovery snap as Monica's ski tips hit uneven snow and snap back cleanly",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "wide alpine mountain view of Monica carving smoothly down the sunlit slope",
+          "motion": "zoom_out"
+        }
+      ]
+    },
+    {
+      "id": "cutting_vegetables_dialogue",
+      "title": "Fast Chopping Challenge",
+      "mode": "dialogue",
+      "hook_banner": "Kan kalangaama chop!",
+      "voice_script": "Brother: 'Vengayam vetta vandhaa kanner varume?' Monica: 'Speed-aa vetti paaru, kanne kalangaadhu!' Brother: 'Nijamava? Paappom!' Monica: 'Mudinjiduchu bro—oru drop kooda kanner illa!'",
+      "scenes": [
+        {
+          "shot": "Monica standing at a kitchen counter with a wooden cutting board, fresh onions, tomatoes, and green chilies, holding a kitchen knife",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "younger brother leaning against the kitchen doorframe grinning doubtfully while holding a plate",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "Monica picking up a fresh onion with a quick finger grip and placing it on the wooden board",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "rapid hand-reflex action shot of Monica chopping vegetables in fast rhythmic strokes with crisp precision",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "close-up of Monica's eyes and gold nose pin as she stays completely tear-free and focused mid-chop",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "younger brother staring wide-eyed at how fast the pile of chopped vegetables grows",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "Monica sweeping the chopped vegetables into a bowl in one smooth motion and winking at her brother",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "kitchen scene of Monica holding up the bowl with a playful smirk while her brother nods in defeat",
+          "motion": "zoom_out"
+        }
+      ]
+    },
+    {
+      "id": "moonlight_terrace_music",
+      "title": "Moonlight Silence",
+      "mode": "music_only",
+      "music_style": "soft_melodic_pulse",
+      "hook_banner": "Nilavu velicham",
+      "scenes": [
+        {
+          "shot": "open rooftop terrace at night under bright silver moonlight, Monica standing near the low wall in a dark-toned kurti, night breeze moving her hair",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "close-up profile-to-front head turn of Monica in cool moonlight, gold nose pin catching a silver glint",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "Monica raising one hand to tuck a loose strand of hair behind her ear as moonlight illuminates her eyes and lashes",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "Monica looking up toward the moonlit sky with a calm, magnetic expression",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "sudden breeze rustling her dupatta—Monica turning her head quickly with a slight, mysterious smile",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "medium shot of Monica leaning lightly against the terrace railing under silver night light",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "close-up of Monica's expressive dark eyes and subtle nose-pin sparkle in quiet night air",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "wide moonlit terrace shot with Monica standing still beneath the night sky",
+          "motion": "zoom_out"
+        }
+      ]
+    },
+    {
+      "id": "pets_play_dialogue",
+      "title": "Pet Gang Chaos",
+      "mode": "dialogue",
+      "hook_banner": "Idhu yaaroda gang?",
+      "voice_script": "Friend: 'Monica, pets un pecha kekkuma?' Monica: 'Oru single nod dhaan—ellam line-la varum paaru!' Friend: 'Haha, ippo jump pannudhe!' Monica: 'Sit! Good boy—paathiya, instant-aa ukkaandhuttan!'",
+      "scenes": [
+        {
+          "shot": "cozy home living room where Monica sits on the floor surrounded by a playful golden dog and a curious cat",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "friend standing nearby laughing as the dog wags its tail and prepares to leap",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "dog jumping playfully upward while Monica raises both hands in a quick, gentle reflex catch",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "close-up of Monica smiling warmly as she steadies the dog, gold nose pin and eyelashes in sharp focus",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "curious cat pawing softly near Monica's knee while she taps her finger calmly",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "Monica giving a single sharp nod and hand signal—the dog sits neatly on command",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "friend looking amazed on the side while Monica pets the dog's head with a triumphant grin",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "warm living room shot of Monica surrounded by her calm dog and cat",
+          "motion": "zoom_out"
+        }
+      ]
+    },
+    {
+      "id": "morning_walk_pet_dog_music",
+      "title": "6 AM Walk With Pet Dog",
+      "mode": "music_only",
+      "music_style": "soft_melodic_pulse",
+      "hook_banner": "6 AM dog walk",
+      "scenes": [
+        {
+          "shot": "quiet tree-lined street at 6 AM in soft morning mist, Monica in comfortable walk wear holding a leash as her pet dog trots ahead",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "early morning sunbeams filtering through trees onto Monica's bare face, gold nose pin glinting softly",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "quick reflex tug-and-hold shot as the dog spots a squirrel and pulls forward while Monica plants her foot and keeps balance",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "close-up of Monica laughing lightly as she reels the leash in smoothly with one hand",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "dog trotting happily beside Monica's legs as they continue down the quiet morning lane",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "Monica pausing briefly to adjust her walk posture and roll her shoulders back in fresh morning air",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "Monica looking back with a bright, natural morning expression and thick eyelashes",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "wide morning street shot of Monica and her pet dog walking together in early light",
+          "motion": "zoom_out"
+        }
+      ]
+    },
+    {
+      "id": "just_from_bed_music",
+      "title": "Just Out of Bed",
+      "mode": "music_only",
+      "music_style": "soft_melodic_pulse",
+      "hook_banner": "Ipothaan bed-la irundhu...",
+      "scenes": [
+        {
+          "shot": "bedroom in soft morning light, Monica sitting on the edge of a rumpled bed with messy hair and sleepy eyes, wearing relaxed cotton nightwear",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "close-up of Monica rubbing one eye lightly with her hand, natural home skin texture and tiny gold nose pin visible",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "Monica stretching both arms high above her head in a full wake-up stretch as morning light enters the room",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "phone buzzing on the nightstand—Monica's hand snapping out in a quick sleepy reflex to silence it",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "Monica shaking out her tousled dark hair with a quick head toss",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "Monica swinging her legs off the bed and standing up smoothly in morning light",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "sleepy half-smile and heavy-lidded gaze as Monica walks toward the open window",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "wide bedroom shot of Monica standing by the morning window ready to start the day",
+          "motion": "zoom_out"
+        }
+      ]
+    },
+    {
+      "id": "working_with_laptop_dialogue",
+      "title": "Late-Night Laptop Grind",
+      "mode": "dialogue",
+      "hook_banner": "Deadline 10 mins left!",
+      "voice_script": "Teammate: 'Monica, build fail aagiduchaa?' Monica: 'Oru second—indha fix potta green aagidum!' Teammate: 'Time mudiyapogudhu Monica!' Monica: 'Enter adichitten—paaru, all green!'",
+      "scenes": [
+        {
+          "shot": "Monica seated at a desk with an open laptop, screen light illuminating her face, gold nose pin, and eyelashes in a cozy room",
+          "motion": "zoom_in"
+        },
+        {
+          "shot": "anxious teammate leaning in from the side looking at error logs on the screen",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "fast typing reflex shot of Monica's fingers flying across the laptop keyboard",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "close-up of Monica's focused eyes scanning the screen with sharp concentration",
+          "motion": "zoom_in_fast"
+        },
+        {
+          "shot": "Monica hitting the Enter key decisively with her right finger as the screen updates",
+          "motion": "pan_right_fast"
+        },
+        {
+          "shot": "teammate reacting with wide relieved eyes as the build passes",
+          "motion": "pan_left_fast"
+        },
+        {
+          "shot": "Monica leaning back in her chair with a quick victorious head tilt and confident grin",
+          "motion": "shake_zoom"
+        },
+        {
+          "shot": "desk shot of Monica smiling calmly beside her glowing laptop",
+          "motion": "zoom_out"
+        }
+      ]
+    },
+    {
+      "id": "taking_selfie_music",
+      "title": "Selfie Angle Check",
+      "mode": "music_only",
+      "music_style": "energetic_percussion",
+      "hook_banner": "Selfie pose switch",
+      "scenes": [
+        {
+          "shot": "Monica holding her smartphone out at arm's length for a selfie, tilting her head and testing the camera angle",
+          "motion": "zoom
