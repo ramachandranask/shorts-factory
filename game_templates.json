@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "version": "2.0",
+    "rotation_mode": "daily_shuffled_no_repeat",
+    "banned_visuals": [
+      "dotted grid",
+      "dot matrix",
+      "scattered circles",
+      "point-to-point dots"
+    ]
+  },
+  "templates": [
+    {
+      "id": "vault_break",
+      "title": "BREAK THE VAULT",
+      "category": "Code & Deduction",
+      "hook_text": "3 clues. 1 digital lock. You have 5 seconds.",
+      "theme": {
+        "bg_gradient": ["#0B0F19", "#1A1F35"],
+        "accent": "#FF3B30",
+        "secondary": "#FFD60A",
+        "font_style": "bold_mono"
+      },
+      "visual_layout": "heavy_steel_dial_with_3_locked_rings_and_digital_timer",
+      "mechanic": "3-digit combination deduction from 3 crisp logic clues",
+      "twist_prompt": "One clue is a lie—spot the fake rule before the alarm hits zero.",
+      "cta": "Comment your 3-digit code BEFORE the lock opens!"
+    },
+    {
+      "id": "pipe_surge",
+      "title": "PIPE SURGE",
+      "category": "Spatial Escape",
+      "hook_text": "The pressure hits 100% in 6 seconds. Which valve stops the burst?",
+      "theme": {
+        "bg_gradient": ["#0A192F", "#112240"],
+        "accent": "#00F5D4",
+        "secondary": "#FF9F1C",
+        "font_style": "industrial_sans"
+      },
+      "visual_layout": "bold_interlocking_pipes_and_3_color_coded_valves_no_dots",
+      "mechanic": "Trace the single safe pipe path through rotating elbows to the relief tank",
+      "twist_prompt": "The shortest path is a trap—follow the valve color.",
+      "cta": "A, B, or C? Don't pause the video!"
+    },
+    {
+      "id": "balance_trap",
+      "title": "TIPPING POINT",
+      "category": "Physics Logic",
+      "hook_text": "Drop 1 block. Make it balance—or watch it crash.",
+      "theme": {
+        "bg_gradient": ["#1B1B1E", "#2D2A32"],
+        "accent": "#F72585",
+        "secondary": "#4CC9F0",
+        "font_style": "sharp_condensed"
+      },
+      "visual_layout": "metal_seesaw_beam_with_weighted_geometric_blocks",
+      "mechanic": "Choose the exact weight block (1kg, 3kg, 5kg, or 7kg) to level the beam",
+      "twist_prompt": "Distance from the center doubles the force—don't just count weight.",
+      "cta": "Lock your answer in the comments—only 8% get this first try!"
+    },
+    {
+      "id": "split_shift",
+      "title": "SPOT THE SHIFT",
+      "category": "High-Speed Reflex",
+      "hook_text": "Two identical rooms. One deadly difference. Find it in 4 seconds.",
+      "theme": {
+        "bg_gradient": ["#120D31", "#241744"],
+        "accent": "#FFE600",
+        "secondary": "#00E5FF",
+        "font_style": "modern_bold"
+      },
+      "visual_layout": "split_screen_vertical_comparison_cards_with_bold_shapes",
+      "mechanic": "Compare top vs bottom bold geometric corridor/card scene for a single flipped object or shadow",
+      "twist_prompt": "It's NOT the color—look at the direction.",
+      "cta": "Type TOP or BOTTOM + what changed!"
+    },
+    {
+      "id": "slide_escape",
+      "title": "RED BLOCK ESCAPE",
+      "category": "Tactical Puzzle",
+      "hook_text": "Trapped with 2 moves left. Which block do you slide first?",
+      "theme": {
+        "bg_gradient": ["#1C1917", "#292524"],
+        "accent": "#EF4444",
+        "secondary": "#F59E0B",
+        "font_style": "blocky_arcade"
+      },
+      "visual_layout": "framed_wooden_or_neon_box_with_rectangular_sliding_tiles",
+      "mechanic": "Identify the single first slide that unblocks the red exit bar",
+      "twist_prompt": "Moving the closest block locks you out completely.",
+      "cta": "Which color moves FIRST? Drop it below!"
+    },
+    {
+      "id": "laser_gate",
+      "title": "BLADE LANE",
+      "category": "Timing & Survival",
+      "hook_text": "3 lanes. 1 safe gap. Which lane survives Wave 2?",
+      "theme": {
+        "bg_gradient": ["#090D16", "#161E2E"],
+        "accent": "#39FF14",
+        "secondary": "#FF0055",
+        "font_style": "cyber_bold"
+      },
+      "visual_layout": "three_bold_horizontal_racing_lanes_with_closing_gates",
+      "mechanic": "Track 3 moving bar patterns to predict which lane opens at the finish line",
+      "twist_prompt": "Lane 2 speeds up halfway through.",
+      "cta": "Left, Middle, or Right? Trust your gut!"
+    },
+    {
+      "id": "shadow_match",
+      "title": "THE IMPOSTOR KEY",
+      "category": "Visual Thriller",
+      "hook_text": "4 keys. Only 1 fits this vault slot. Zero second chances.",
+      "theme": {
+        "bg_gradient": ["#0F172A", "#1E293B"],
+        "accent": "#38BDF8",
+        "secondary": "#FB7185",
+        "font_style": "sleek_sans"
+      },
+      "visual_layout": "central_cutout_keyhole_with_4_bold_silhouette_keys",
+      "mechanic": "Mentally rotate the 4 solid shapes to match the exact cutout notch",
+      "twist_prompt": "Key 1 and Key 4 are mirror images—only one rotates into place.",
+      "cta": "Comment 1, 2, 3, or 4 before the buzzer!"
+    }
+  ]
+}
