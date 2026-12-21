@@ -9,6 +9,10 @@ from PIL import Image, ImageDraw, ImageFont
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
+from daily_game_picker import pick_daily_template, build_image_prompt
+
+today_game = pick_daily_template()
+today_image_prompt = build_image_prompt(today_game)
 
 WIDTH, HEIGHT = 1080, 1920
 FPS = 30
