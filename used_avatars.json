@@ -9,5 +9,20 @@
   "unjal_swing_music",
   "pets_play_dialogue",
   "night_drive_highway_music",
-  "cooking_kitchen_music"
+  "cooking_kitchen_music",
+  {
+    "ts": "2026-12-25T17:27:07.865871+00:00",
+    "tag": "01_hook",
+    "mode": "countdown_swap"
+  },
+  {
+    "ts": "2026-12-25T17:27:14.825874+00:00",
+    "tag": "02_twist",
+    "mode": "countdown_swap"
+  },
+  {
+    "ts": "2026-12-25T17:27:22.037359+00:00",
+    "tag": "03_climax",
+    "mode": "countdown_swap"
+  }
 ]
