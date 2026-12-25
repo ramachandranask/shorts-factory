@@ -1,494 +1,517 @@
-import asyncio
-import base64
-import json
-import math
 import os
+import json
 import random
-import re
-import shutil
+import hashlib
 import subprocess
-import time
-import urllib.parse
-import wave
-from PIL import Image, ImageDraw, ImageFont
+import tempfile
+from pathlib import Path
+from datetime import datetime, timezone
+from urllib.parse import quote
+
 import requests
-import edge_tts
-from google.oauth2.credentials import Credentials
-from googleapiclient.discovery import build
-from googleapiclient.http import MediaFileUpload
 
-from daily_game_picker import pick_daily_template, build_image_prompt
+# ---------------------------------------------------------------------------
+# Configuration & Host Identity
+# ---------------------------------------------------------------------------
+OUTPUT_VIDEO = os.getenv("OUTPUT_VIDEO", "short.mp4")
+CHARACTER_FILE = Path(os.getenv("CHARACTER_FILE", "maya_character.json"))
+USED_AVATARS_FILE = Path(os.getenv("USED_AVATARS_FILE", "used_avatars.json"))
+AVATAR_DIR = Path(os.getenv("AVATAR_DIR", "assets/maya"))
+
+WIDTH = 1080
+HEIGHT = 1920
+FPS = 30
+
+DEFAULT_CHARACTER = {
+    "name": "Maya",
+    "role": "sharp, charismatic late-night game host",
+    "visual_anchor": (
+        "photorealistic editorial portrait of an Indian woman in her late 20s, "
+        "confident warm gaze, sleek dark hair, emerald evening attire, "
+        "dramatic rim lighting, shallow depth of field, 35mm film grain, "
+        "no text, no watermark"
+    ),
+    "voice_style": "calm, teasing, high-contrast pacing, plain Indian English",
+}
+
+GAME_MODES = [
+    "vault_code",
+    "glass_bridge",
+    "spot_anomaly",
+    "auction_bluff",
+    "countdown_swap",
+]
 
 
-def create_fallback_scene_image(title, shot_text, scene_index, output_path):
-    width, height = 1080, 1920
-    palettes = [
-        ((11, 15, 25), (26, 31, 53), (255, 59, 48)),
-        ((10, 25, 47), (17, 34, 64), (0, 245, 212)),
-        ((27, 27, 30), (45, 42, 50), (247, 37, 133)),
-        ((18, 13, 49), (36, 23, 68), (255, 230, 0)),
-    ]
-    top_c, mid_c, accent = palettes[scene_index % len(palettes)]
+def load_or_init_character() -> dict:
+    if CHARACTER_FILE.exists():
+        try:
+            data = json.loads(CHARACTER_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and data.get("name"):
+                return {**DEFAULT_CHARACTER, **data}
+        except Exception:
+            pass
+    CHARACTER_FILE.write_text(json.dumps(DEFAULT_CHARACTER, indent=2), encoding="utf-8")
+    return dict(DEFAULT_CHARACTER)
 
-    img = Image.new("RGB", (width, height), top_c)
-    draw = ImageDraw.Draw(img)
 
-    for y in range(height):
-        ratio = y / height
-        r = int(top_c[0] * (1 - ratio) + mid_c[0] * ratio)
-        g = int(top_c[1] * (1 - ratio) + mid_c[1] * ratio)
-        b = int(top_c[2] * (1 - ratio) + mid_c[2] * ratio)
-        draw.line([(0, y), (width, y)], fill=(r, g, b))
+def load_used_avatars() -> list:
+    if USED_AVATARS_FILE.exists():
+        try:
+            data = json.loads(USED_AVATARS_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, list):
+                return data
+        except Exception:
+            pass
+    return []
 
-    draw.rectangle([60, 120, width - 60, height - 120], outline=accent, width=6)
 
+def save_used_avatars(items: list) -> None:
+    USED_AVATARS_FILE.write_text(json.dumps(items[-200:], indent=2), encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------
+# Dynamic Game Generators (5 distinct mechanics)
+# ---------------------------------------------------------------------------
+def build_dynamic_game(rng: random.Random, host: dict) -> dict:
+    mode = os.getenv("FORCE_GAME_MODE", "").strip()
+    if mode not in GAME_MODES:
+        mode = rng.choice(GAME_MODES)
+
+    name = host["name"]
+
+    if mode == "vault_code":
+        digits = [rng.randint(1, 9) for _ in range(3)]
+        wrong_guess = [d if i == 0 else (d % 9) + 1 for i, d in enumerate(digits)]
+        answer = "".join(str(d) for d in digits)
+        scenes = [
+            (
+                "01_hook",
+                f"{name} leans over a glowing steel vault in a dark studio.",
+                f"One 3-digit code. Most people fail on lock two.",
+                f"First clue: sum is {sum(digits)}. Lock 1 is {digits[0]}.",
+            ),
+            (
+                "02_twist",
+                f"{name} taps a cracked glass keypad, red laser grid pulsing.",
+                f"Someone guessed {''.join(map(str, wrong_guess))} — wrong digit order.",
+                f"Middle digit is {digits[1]}. Last digit is {'even' if digits[2] % 2 == 0 else 'odd'}.",
+            ),
+            (
+                "03_climax",
+                f"{name} holds up a brass key under spotlight smoke, 3 seconds left.",
+                f"Lock it in before the siren drops.",
+                f"Final code: {answer}. Did you beat {name}?",
+            ),
+        ]
+        title = f"Maya's 3-Lock Vault Challenge ({answer})"
+
+    elif mode == "glass_bridge":
+        rounds = [rng.choice(["LEFT", "RIGHT"]) for _ in range(3)]
+        scenes = [
+            (
+                "01_hook",
+                f"{name} stands above a neon glass walkway in moody rain.",
+                f"Three steps. One crack ends your run.",
+                f"Step 1: {rounds[0]} holds. Wait—check the reflection.",
+            ),
+            (
+                "02_twist",
+                f"{name} smirks beside two flickering floor panels, sparks rising.",
+                f"Rule flip: Step 2 is {rounds[1]} ONLY if you didn't blink.",
+                f"Camera zooms on the stress lines under {rounds[1]}.",
+            ),
+            (
+                "03_climax",
+                f"{name} steps onto the final glowing slab as spotlights flare.",
+                f"Path that survived: {' -> '.join(rounds)}.",
+                f"Comment if you made it across alive.",
+            ),
+        ]
+        title = f"Glass Bridge With Maya: {'-'.join(rounds)}"
+
+    elif mode == "spot_anomaly":
+        fake_rule = rng.choice(["CLOCKWISE", "BLUE DOOR", "3 CARDS"])
+        real_rule = rng.choice(["REVERSE", "RED DOOR", "4 CARDS"])
+        scenes = [
+            (
+                "01_hook",
+                f"{name} sits at a velvet table with three surveillance monitors.",
+                f"Spot the lie before {name} finishes this sentence.",
+                f"Monitor A says '{fake_rule}'. Look at the timestamp.",
+            ),
+            (
+                "02_twist",
+                f"{name} flips a monitor around, revealing a hidden camera angle.",
+                f"The audio was looped. Real tell: {real_rule}.",
+                f"90% missed the second frame.",
+            ),
+            (
+                "03_climax",
+                f"{name} leans toward the lens in crisp crimson backlight.",
+                f"Anomaly caught: {real_rule}.",
+                f"Drop your score in the comments.",
+            ),
+        ]
+        title = f"Spot The Lie With Maya: {real_rule}"
+
+    elif mode == "auction_bluff":
+        boxes = [
+            ("Velvet Case", rng.choice(["₹50K", "Empty", "₹2L"])),
+            ("Brass Tube", rng.choice(["₹10K", "₹5L", "Trap"])),
+            ("Mirror Box", rng.choice(["₹1L", "Double", "Zero"])),
+        ]
+        pick = rng.choice(boxes)
+        scenes = [
+            (
+                "01_hook",
+                f"{name} rests one gloved hand on three sealed auction boxes.",
+                f"Two are bluffs. One pays out big.",
+                f"Boxes: Velvet Case, Brass Tube, Mirror Box.",
+            ),
+            (
+                "02_twist",
+                f"{name} raises an eyebrow, sliding the {pick[0]} toward center.",
+                f"Dealer's whisper: 'Don't trust the heaviest one.'",
+                f"Final swap window closing.",
+            ),
+            (
+                "03_climax",
+                f"{name} pops the latch under warm golden studio beams.",
+                f"{pick[0]} revealed: {pick[1]}.",
+                f"Would you have held or folded?",
+            ),
+        ]
+        title = f"Maya's Bluff Auction: {pick[0]} = {pick[1]}"
+
+    else:  # countdown_swap
+        target = rng.choice(["RED", "GOLD", "SILVER"])
+        decoy = "BLUE" if target != "BLUE" else "GREEN"
+        scenes = [
+            (
+                "01_hook",
+                f"{name} holds three glowing chips in a dark penthouse lounge.",
+                f"Mid-round swap: ignore {decoy}, track {target}.",
+                f"Shuffle one: fast and clean.",
+            ),
+            (
+                "02_twist",
+                f"{name} crosses her wrists, swapping two chips out of frame.",
+                f"Slow-mo check: {target} just changed hands.",
+                f"Don't lose the edge.",
+            ),
+            (
+                "03_climax",
+                f"{name} opens her palm to reveal the surviving chip.",
+                f"Winner: {target} chip.",
+                f"Did you track it or get played?",
+            ),
+        ]
+        title = f"Countdown Swap With Maya: {target}"
+
+    return {
+        "mode": mode,
+        "title": title[:95],
+        "scenes": scenes,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Multi-Provider Image Generation (with automatic fallback)
+# ---------------------------------------------------------------------------
+def generate_scene_image(prompt: str, out_path: Path, seed: int) -> None:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    # 1. Pollinations (free, no neuron quota)
     try:
-        font_lg = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 56)
-        font_md = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 38)
+        url = (
+            f"https://image.pollinations.ai/prompt/{quote(prompt)}"
+            f"?width={WIDTH}&height={HEIGHT}&seed={seed}&nologo=true"
+        )
+        r = requests.get(url, timeout=45)
+        if r.status_code == 200 and len(r.content) > 10_000:
+            out_path.write_bytes(r.content)
+            return
     except Exception:
-        font_lg = ImageFont.load_default()
-        font_md = ImageFont.load_default()
+        pass
 
-    draw.text((110, 220), f"{title[:28]}", fill=accent, font=font_lg)
-    draw.text((110, 310), f"ROUND {scene_index + 1}", fill=(255, 255, 255), font=font_md)
+    # 2. Hugging Face Inference API (optional)
+    hf_token = os.getenv("HF_TOKEN", "").strip()
+    if hf_token:
+        try:
+            model = os.getenv("HF_IMAGE_MODEL", "black-forest-labs/FLUX.1-schnell")
+            r = requests.post(
+                f"https://api-inference.huggingface.co/models/{model}",
+                headers={"Authorization": f"Bearer {hf_token}"},
+                json={"inputs": prompt},
+                timeout=60,
+            )
+            if r.status_code == 200 and len(r.content) > 10_000:
+                out_path.write_bytes(r.content)
+                return
+        except Exception:
+            pass
 
-    words = shot_text.split()
-    lines = []
-    cur = []
-    for w in words:
-        cur.append(w)
-        if len(" ".join(cur)) > 30:
-            lines.append(" ".join(cur[:-1]))
-            cur = [w]
-    if cur:
-        lines.append(" ".join(cur))
+    # 3. Cloudflare Workers AI (optional fallback)
+    cf_account = os.getenv("CF_ACCOUNT_ID", "").strip()
+    cf_token = os.getenv("CF_API_TOKEN", "").strip()
+    if cf_account and cf_token:
+        try:
+            r = requests.post(
+                f"https://api.cloudflare.com/client/v4/accounts/{cf_account}/ai/run/@cf/black-forest-labs/flux-1-schnell",
+                headers={"Authorization": f"Bearer {cf_token}"},
+                json={"prompt": prompt, "steps": 4},
+                timeout=60,
+            )
+            if r.status_code == 200:
+                ctype = r.headers.get("Content-Type", "")
+                if "image" in ctype and len(r.content) > 5_000:
+                    out_path.write_bytes(r.content)
+                    return
+                payload = r.json()
+                b64 = payload.get("result", {}).get("image")
+                if b64:
+                    import base64
+                    out_path.write_bytes(base64.b64decode(b64))
+                    return
+        except Exception:
+            pass
 
-    y_pos = 580
-    for line in lines[:10]:
-        draw.text((110, y_pos), line, fill=(245, 245, 245), font=font_md)
-        y_pos += 58
-
-    img.save(output_path, "JPEG", quality=90)
-    print(f"Created fallback frame: {output_path}")
-
-
-def try_cloudflare_image(prompt, output_path):
-    cf_account = os.environ.get("CF_ACCOUNT_ID", "").strip()
-    cf_token = os.environ.get("CF_API_TOKEN", "").strip()
-    if not (cf_account and cf_token):
-        return False
-
-    url = (
-        f"https://api.cloudflare.com/client/v4/accounts/{cf_account}"
-        "/ai/run/@cf/black-forest-labs/flux-1-schnell"
+    # 4. Guaranteed FFmpeg dark editorial fallback card
+    safe_text = prompt.replace("'", "").replace(":", " -")[:80]
+    subprocess.run(
+        [
+            "ffmpeg", "-y",
+            "-f", "lavfi",
+            "-i", f"color=c=#120914:s={WIDTH}x{HEIGHT}:d=1",
+            "-vf", (
+                f"drawbox=x=60:y=260:w={WIDTH-120}:h={HEIGHT-520}:color=#ff2e63@0.25:t=4,"
+                f"drawtext=text='{safe_text}':fontcolor=white:fontsize=36:x=(w-text_w)/2:y=(h-text_h)/2"
+            ),
+            "-frames:v", "1",
+            str(out_path),
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
     )
-    headers = {
-        "Authorization": f"Bearer {cf_token}",
-        "Content-Type": "application/json",
-    }
-    payload = {
-        "prompt": prompt[:2048],
-        "steps": 6,
-    }
-    for attempt in range(1, 3):
-        try:
-            print(f"Generating {output_path} via Cloudflare Workers AI (attempt {attempt})...")
-            resp = requests.post(url, headers=headers, json=payload, timeout=90)
-            if resp.status_code == 200:
-                data = resp.json()
-                img_b64 = data.get("result", {}).get("image")
-                if img_b64:
-                    raw_bytes = base64.b64decode(img_b64)
-                    if len(raw_bytes) > 15000:
-                        with open(output_path, "wb") as f:
-                            f.write(raw_bytes)
-                        print(f"Saved Cloudflare AI image {output_path} ({len(raw_bytes)} bytes)")
-                        return True
-            if resp.status_code == 429:
-                print("Cloudflare daily 10,000 Neurons limit reached (429); switching to free backup...")
-                return False
-            print(
-                f"Cloudflare response skipped: status={resp.status_code}, "
-                f"body={resp.text[:180]}"
-            )
-        except Exception as e:
-            print(f"Cloudflare fetch error on attempt {attempt}: {e}")
-        time.sleep(2)
-    return False
 
 
-def try_pollinations_backup(prompt, output_path, scene_index=0):
-    encoded_prompt = urllib.parse.quote(prompt[:900])
-    seed = random.randint(1000, 999999) + scene_index
-    endpoints = [
-        f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=768&height=1344&model=flux&nologo=true&seed={seed}",
-        f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=768&height=1344&model=turbo&nologo=true&seed={seed + 7}",
-        f"https://pollinations.ai/p/{encoded_prompt}?width=768&height=1344&nologo=true&seed={seed + 13}",
-    ]
-    headers = {
-        "User-Agent": "Mozilla/5.0 (compatible; ShortsGameFactory/2.0)",
-        "Accept": "image/jpeg,image/png,image/*,*/*",
-    }
-    for idx, url in enumerate(endpoints, start=1):
-        try:
-            print(f"Generating {output_path} via Pollinations free backup (mirror {idx})...")
-            resp = requests.get(url, headers=headers, timeout=90)
-            content_type = resp.headers.get("Content-Type", "").lower()
-            if resp.status_code == 200 and "image" in content_type and len(resp.content) > 20000:
-                with open(output_path, "wb") as f:
-                    f.write(resp.content)
-                print(f"Saved Pollinations backup image {output_path} ({len(resp.content)} bytes)")
-                return True
-            print(
-                f"Pollinations mirror {idx} skipped: status={resp.status_code}, "
-                f"type={content_type}, size={len(resp.content)}"
-            )
-        except Exception as e:
-            print(f"Pollinations mirror {idx} error: {e}")
-        time.sleep(3)
-    return False
-
-
-def try_huggingface_backup(prompt, output_path):
-    hf_token = os.environ.get("HF_TOKEN", "").strip()
-    if not hf_token:
-        return False
-
-    url = "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell"
-    headers = {
-        "Authorization": f"Bearer {hf_token}",
-        "Content-Type": "application/json",
-    }
+# ---------------------------------------------------------------------------
+# Voiceover (edge-tts with silent audio fallback)
+# ---------------------------------------------------------------------------
+def synthesize_narration(text: str, out_mp3: Path) -> None:
+    voice = os.getenv("TTS_VOICE", "en-IN-NeerjaNeural")
     try:
-        print(f"Generating {output_path} via Hugging Face free backup...")
-        resp = requests.post(url, headers=headers, json={"inputs": prompt[:1000]}, timeout=90)
-        if resp.status_code == 200 and len(resp.content) > 20000:
-            with open(output_path, "wb") as f:
-                f.write(resp.content)
-            print(f"Saved Hugging Face backup image {output_path} ({len(resp.content)} bytes)")
-            return True
-        print(f"Hugging Face backup skipped: status={resp.status_code}")
-    except Exception as e:
-        print(f"Hugging Face backup error: {e}")
-    return False
-
-
-def fetch_scene_image(prompt, output_path, title="", shot_text="", scene_index=0):
-    if try_cloudflare_image(prompt, output_path):
-        return True
-    if try_pollinations_backup(prompt, output_path, scene_index=scene_index):
-        return True
-    if try_huggingface_backup(prompt, output_path):
-        return True
-
-    create_fallback_scene_image(title, shot_text, scene_index, output_path)
-    return False
-
-
-def generate_music_track(duration_sec, style="energetic_percussion", output_path="music.wav"):
-    sample_rate = 44100
-    num_samples = int(duration_sec * sample_rate)
-    bpm = 132 if style == "energetic_percussion" else 110
-    beat_samples = int(sample_rate * 60.0 / bpm)
-
-    with wave.open(output_path, "w") as wav_file:
-        wav_file.setnchannels(1)
-        wav_file.setsampwidth(2)
-        wav_file.setframerate(sample_rate)
-
-        frames = bytearray()
-        for i in range(num_samples):
-            t = i / sample_rate
-            beat_pos = i % beat_samples
-            beat_progress = beat_pos / beat_samples
-
-            chord_freq = 110.0 if (int(t // 4) % 2 == 0) else 98.0
-            pad = 0.08 * math.sin(2 * math.pi * chord_freq * t) + 0.05 * math.sin(
-                2 * math.pi * (chord_freq * 1.5) * t
-            )
-
-            env = math.exp(-beat_progress * 9.0)
-            kick_freq = 140.0 * math.exp(-beat_progress * 12.0) + 50.0
-            kick = 0.30 * env * math.sin(2 * math.pi * kick_freq * t)
-
-            sample_val = max(-0.95, min(0.95, pad + kick))
-            frames.extend(int(sample_val * 32767).to_bytes(2, byteorder="little", signed=True))
-
-        wav_file.writeframes(frames)
-
-
-async def generate_dialogue_voice(text, output_path="voice.mp3"):
-    communicate = edge_tts.Communicate(
-        text=text,
-        voice="en-IN-NeerjaNeural",
-        rate="+5%",
-        pitch="+2Hz",
-    )
-    await communicate.save(output_path)
-
-
-def get_audio_duration(audio_path):
-    cmd = [
-        "ffprobe",
-        "-v",
-        "error",
-        "-show_entries",
-        "format=duration",
-        "-of",
-        "default=noprint_wrappers=1:nokey=1",
-        audio_path,
-    ]
-    result = subprocess.run(cmd, capture_output=True, text=True, check=True)
-    return float(result.stdout.strip())
-
-
-def render_scene_clip(image_path, duration, motion, clip_path):
-    base_scale = "scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840"
-    if motion == "shake_zoom":
-        zp = (
-            "zoompan=z='min(zoom+0.0028,1.22)':"
-            "x='(iw-iw/zoom)/2+sin(on*1.2)*40':"
-            "y='(ih-ih/zoom)/2+cos(on*1.5)*30':"
-            "d=1:s=1080x1920:fps=30"
+        subprocess.run(
+            ["edge-tts", "--voice", voice, "--text", text, "--write-media", str(out_mp3)],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=30,
         )
-    elif motion == "zoom_in_fast":
-        zp = (
-            "zoompan=z='min(zoom+0.0025,1.22)':"
-            "x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':"
-            "d=1:s=1080x1920:fps=30"
-        )
-    elif motion == "zoom_out":
-        zp = (
-            "zoompan=z='max(1.20-0.0014*on,1.0)':"
-            "x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':"
-            "d=1:s=1080x1920:fps=30"
-        )
-    else:
-        zp = (
-            "zoompan=z='min(zoom+0.0015,1.15)':"
-            "x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':"
-            "d=1:s=1080x1920:fps=30"
-        )
-
-    vf = f"{base_scale},{zp},format=yuv420p"
-    cmd = [
-        "ffmpeg",
-        "-y",
-        "-loop",
-        "1",
-        "-framerate",
-        "30",
-        "-i",
-        image_path,
-        "-vf",
-        vf,
-        "-t",
-        f"{duration:.2f}",
-        "-c:v",
-        "libx264",
-        "-pix_fmt",
-        "yuv420p",
-        "-r",
-        "30",
-        clip_path,
-    ]
-    subprocess.run(cmd, check=True)
-
-
-def build_movie(
-    scene_images,
-    motions,
-    audio_path,
-    captions,
-    top_banner,
-    output_path="short.mp4",
-):
-    audio_dur = get_audio_duration(audio_path)
-    total_duration = max(audio_dur + 0.8, 18.0)
-    num_scenes = len(scene_images)
-    scene_dur = total_duration / num_scenes
-
-    clip_files = []
-    for idx, (img, mot) in enumerate(zip(scene_images, motions)):
-        clip_name = f"clip_{idx}.mp4"
-        render_scene_clip(img, scene_dur, mot, clip_name)
-        clip_files.append(clip_name)
-
-    with open("concat.txt", "w", encoding="utf-8") as f:
-        for clip in clip_files:
-            f.write(f"file '{clip}'\n")
+        if out_mp3.exists() and out_mp3.stat().st_size > 1000:
+            return
+    except Exception:
+        pass
 
     subprocess.run(
         [
-            "ffmpeg",
-            "-y",
-            "-f",
-            "concat",
-            "-safe",
-            "0",
-            "-i",
-            "concat.txt",
-            "-c",
-            "copy",
-            "merged_video.mp4",
+            "ffmpeg", "-y",
+            "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
+            "-t", "5",
+            "-q:a", "9",
+            str(out_mp3),
         ],
         check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
     )
 
-    safe_top = top_banner.replace("'", "").replace(":", " -")
-    draw_filters = [
-        f"drawtext=text='{safe_top}':fontcolor=yellow:fontsize=52:"
-        "box=1:boxcolor=black@0.80:boxborderw=18:"
-        "x=(w-text_w)/2:y=160"
-    ]
 
-    for idx, text in enumerate(captions):
-        start_t = idx * scene_dur
-        end_t = (idx + 1) * scene_dur
-        safe_sub = text.replace("'", "").replace(":", " -")
-        draw_filters.append(
-            f"drawtext=text='{safe_sub}':fontcolor=white:fontsize=42:"
-            "box=1:boxcolor=black@0.75:boxborderw=14:"
-            f"x=(w-text_w)/2:y=1480:enable='between(t,{start_t:.2f},{end_t:.2f})'"
+def get_audio_duration(path: Path) -> float:
+    try:
+        res = subprocess.run(
+            [
+                "ffprobe", "-v", "error",
+                "-show_entries", "format=duration",
+                "-of", "default=noprint_wrappers=1:nokey=1",
+                str(path),
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        val = float(res.stdout.strip())
+        return max(3.5, min(14.0, val + 0.6))
+    except Exception:
+        return 5.5
+
+
+def escape_drawtext(text: str) -> str:
+    return (
+        text.replace("\\", "\\\\")
+        .replace(":", "\\:")
+        .replace("'", "")
+        .replace("%", "")
+        .replace("\n", " ")
+    )
+
+
+# ---------------------------------------------------------------------------
+# Video Rendering
+# ---------------------------------------------------------------------------
+def render_short(game: dict, host: dict, workdir: Path) -> Path:
+    clip_paths = []
+    used_avatars = load_used_avatars()
+
+    for idx, (tag, visual_beat, line_main, line_sub) in enumerate(game["scenes"]):
+        seed = int(hashlib.sha256(f"{game['title']}-{idx}".encode()).hexdigest()[:8], 16)
+        img_path = workdir / f"{tag}.jpg"
+        aud_path = workdir / f"{tag}.mp3"
+        clip_path = workdir / f"{tag}.mp4"
+
+        prompt = f"{host['visual_anchor']}, {visual_beat}"
+        generate_scene_image(prompt, img_path, seed)
+        synthesize_narration(f"{line_main} {line_sub}", aud_path)
+        dur = get_audio_duration(aud_path)
+
+        main_txt = escape_drawtext(line_main)
+        sub_txt = escape_drawtext(line_sub)
+        mode_txt = escape_drawtext(game["mode"].replace("_", " ").upper())
+
+        vf = (
+            f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
+            f"crop={WIDTH}:{HEIGHT},"
+            f"zoompan=z='min(zoom+0.0008,1.12)':d={int(dur*FPS)}:s={WIDTH}x{HEIGHT}:fps={FPS},"
+            f"drawbox=x=0:y=0:w={WIDTH}:h=170:color=black@0.55:t=fill,"
+            f"drawtext=text='{mode_txt}':fontcolor=#ff4d79:fontsize=38:x=60:y=65,"
+            f"drawbox=x=50:y={HEIGHT-430}:w={WIDTH-100}:h=290:color=black@0.68:t=fill,"
+            f"drawtext=text='{main_txt}':fontcolor=white:fontsize=46:x=(w-text_w)/2:y={HEIGHT-380},"
+            f"drawtext=text='{sub_txt}':fontcolor=#ffd166:fontsize=36:x=(w-text_w)/2:y={HEIGHT-265}"
         )
 
-    cmd = [
-        "ffmpeg",
-        "-y",
-        "-i",
-        "merged_video.mp4",
-        "-i",
-        audio_path,
-        "-vf",
-        ",".join(draw_filters),
-        "-t",
-        f"{total_duration:.2f}",
-        "-c:v",
-        "libx264",
-        "-pix_fmt",
-        "yuv420p",
-        "-c:a",
-        "aac",
-        "-b:a",
-        "192k",
-        output_path,
-    ]
-    subprocess.run(cmd, check=True)
+        subprocess.run(
+            [
+                "ffmpeg", "-y",
+                "-loop", "1", "-i", str(img_path),
+                "-i", str(aud_path),
+                "-vf", vf,
+                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(FPS),
+                "-c:a", "aac", "-b:a", "128k",
+                "-shortest",
+                str(clip_path),
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        clip_paths.append(clip_path)
+        used_avatars.append({"ts": datetime.now(timezone.utc).isoformat(), "tag": tag, "mode": game["mode"]})
 
-
-def upload_youtube(video_path, title, description):
-    creds = Credentials(
-        token=None,
-        refresh_token=os.environ["YT_REFRESH_TOKEN"],
-        token_uri="https://oauth2.googleapis.com/token",
-        client_id=os.environ["YT_CLIENT_ID"],
-        client_secret=os.environ["YT_CLIENT_SECRET"],
+    concat_list = workdir / "concat.txt"
+    concat_list.write_text(
+        "\n".join(f"file '{p.resolve()}'" for p in clip_paths) + "\n",
+        encoding="utf-8",
     )
-    youtube = build("youtube", "v3", credentials=creds)
 
-    body = {
+    out_path = Path(OUTPUT_VIDEO)
+    subprocess.run(
+        [
+            "ffmpeg", "-y",
+            "-f", "concat", "-safe", "0",
+            "-i", str(concat_list),
+            "-c", "copy",
+            str(out_path),
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+
+    save_used_avatars(used_avatars)
+    return out_path
+
+
+# ---------------------------------------------------------------------------
+# Optional YouTube Upload Hook
+# ---------------------------------------------------------------------------
+def maybe_upload_youtube(video_path: Path, title: str, mode: str) -> None:
+    if os.getenv("UPLOAD_YOUTUBE", "false").lower() != "true":
+        print(f"Skipping YouTube upload (UPLOAD_YOUTUBE!=true). Rendered: {video_path}")
+        return
+
+    client_id = os.getenv("YT_CLIENT_ID", "")
+    client_secret = os.getenv("YT_CLIENT_SECRET", "")
+    refresh_token = os.getenv("YT_REFRESH_TOKEN", "")
+    if not (client_id and client_secret and refresh_token):
+        print("YouTube credentials missing; keeping local render.")
+        return
+
+    token_resp = requests.post(
+        "https://oauth2.googleapis.com/token",
+        data={
+            "client_id": client_id,
+            "client_secret": client_secret,
+            "refresh_token": refresh_token,
+            "grant_type": "refresh_token",
+        },
+        timeout=30,
+    ).json()
+    access_token = token_resp.get("access_token")
+    if not access_token:
+        print("Failed to refresh YouTube token:", token_resp)
+        return
+
+    metadata = {
         "snippet": {
             "title": title[:100],
-            "description": description,
-            "tags": ["Game", "Challenge", "Puzzle", "Shorts", "BrainTest"],
-            "categoryId": "20",
+            "description": f"Dynamic Shorts challenge ({mode}) hosted by Maya. #Shorts #MindGames #Challenge",
+            "categoryId": "24",
         },
-        "status": {
-            "privacyStatus": "public",
-            "selfDeclaredMadeForKids": False,
-        },
+        "status": {"privacyStatus": os.getenv("YT_PRIVACY", "public")},
     }
-    media = MediaFileUpload(video_path, chunksize=-1, resumable=True, mimetype="video/mp4")
-    request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
-    response = request.execute()
-    print("Uploaded Video ID:", response["id"])
+
+    init_resp = requests.post(
+        "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+        headers={
+            "Authorization": f"Bearer {access_token}",
+            "Content-Type": "application/json; charset=UTF-8",
+            "X-Upload-Content-Type": "video/mp4",
+            "X-Upload-Content-Length": str(video_path.stat().st_size),
+        },
+        data=json.dumps(metadata),
+        timeout=30,
+    )
+    upload_url = init_resp.headers.get("Location")
+    if not upload_url:
+        print("YouTube init failed:", init_resp.status_code, init_resp.text)
+        return
+
+    up_resp = requests.put(
+        upload_url,
+        headers={"Content-Type": "video/mp4"},
+        data=video_path.read_bytes(),
+        timeout=180,
+    )
+    print("YouTube upload status:", up_resp.status_code)
+
+
+def main() -> None:
+    run_key = os.getenv("RUN_SEED") or datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+    seed = int(hashlib.sha256(run_key.encode()).hexdigest()[:8], 16)
+    rng = random.Random(seed)
+
+    host = load_or_init_character()
+    game = build_dynamic_game(rng, host)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        video_path = render_short(game, host, Path(tmp))
+
+    print(f"Generated mode={game['mode']} title={game['title']} -> {video_path}")
+    maybe_upload_youtube(video_path, game["title"], game["mode"])
 
 
 if __name__ == "__main__":
-    has_cf_id = bool(os.environ.get("CF_ACCOUNT_ID", "").strip())
-    has_cf_tok = bool(os.environ.get("CF_API_TOKEN", "").strip())
-    print(f"Secret Check -> CF_ACCOUNT_ID: {has_cf_id} | CF_API_TOKEN: {has_cf_tok}")
+    main()
 
-    # Pick today's unguessable game template (no repeats, zero dotted grids)
-    today_game = pick_daily_template()
-    print(f"=== TODAY'S GAME: {today_game['title']} ({today_game['category']}) ===")
-
-    scenes = [
-        {
-            "detail": f"Opening dramatic reveal: {today_game['hook_text']}",
-            "caption": today_game["hook_text"],
-            "motion": "zoom_in_fast",
-        },
-        {
-            "detail": f"Active puzzle board in focus: {today_game['mechanic']}",
-            "caption": f"RULE: {today_game['mechanic'][:48]}",
-            "motion": "zoom_out",
-        },
-        {
-            "detail": f"Warning alarm twist moment: {today_game['twist_prompt']}",
-            "caption": f"TWIST: {today_game['twist_prompt']}",
-            "motion": "shake_zoom",
-        },
-        {
-            "detail": f"Final countdown screen calling for viewer answer: {today_game['cta']}",
-            "caption": today_game["cta"],
-            "motion": "zoom_in_fast",
-        },
-    ]
-
-    scene_imgs = []
-    motions = []
-    captions = []
-    ai_image_count = 0
-
-    for i, sc in enumerate(scenes):
-        img_name = f"scene_{i}.jpg"
-        prompt = build_image_prompt(today_game, scene_details=sc["detail"])
-        got_ai = fetch_scene_image(
-            prompt,
-            img_name,
-            title=today_game["title"],
-            shot_text=sc["caption"],
-            scene_index=i,
-        )
-        if got_ai:
-            ai_image_count += 1
-        scene_imgs.append(img_name)
-        motions.append(sc["motion"])
-        captions.append(sc["caption"])
-
-    # Keep a preview thumbnail copy
-    shutil.copy(scene_imgs[0], "today_game.jpg")
-
-    voice_script = (
-        f"{today_game['title']}! {today_game['hook_text']} "
-        f"Watch closely... {today_game['twist_prompt']} "
-        f"{today_game['cta']}"
-    )
-
-    try:
-        asyncio.run(generate_dialogue_voice(voice_script, "voice.mp3"))
-        audio_file = "voice.mp3"
-    except Exception as e:
-        print(f"Voice TTS failed ({e}), falling back to beat music...")
-        generate_music_track(22.0, style="energetic_percussion", output_path="music.wav")
-        audio_file = "music.wav"
-
-    build_movie(
-        scene_imgs,
-        motions,
-        audio_file,
-        captions,
-        today_game["title"],
-        "short.mp4",
-    )
-
-    yt_title = f"{today_game['title']} | {today_game['hook_text']} #Shorts"
-    yt_desc = (
-        f"{today_game['title']} ({today_game['category']})\n"
-        f"{today_game['hook_text']}\n"
-        f"Twist: {today_game['twist_prompt']}\n"
-        f"{today_game['cta']}\n"
-        f"#Shorts #Game #Challenge #Puzzle"
-    )
-    upload_youtube("short.mp4", yt_title, yt_desc)
