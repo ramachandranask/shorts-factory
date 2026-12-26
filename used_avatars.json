@@ -39,5 +39,20 @@
     "ts": "2026-12-25T19:35:18.477653+00:00",
     "tag": "03_climax",
     "mode": "spot_anomaly"
+  },
+  {
+    "ts": "2026-12-26T14:46:34.499248+00:00",
+    "tag": "01_hook",
+    "mode": "countdown_swap"
+  },
+  {
+    "ts": "2026-12-26T14:46:42.632301+00:00",
+    "tag": "02_twist",
+    "mode": "countdown_swap"
+  },
+  {
+    "ts": "2026-12-26T14:46:48.321562+00:00",
+    "tag": "03_climax",
+    "mode": "countdown_swap"
   }
 ]
