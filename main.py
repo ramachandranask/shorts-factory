@@ -10,13 +10,9 @@ from urllib.parse import quote
 
 import requests
 
-# ---------------------------------------------------------------------------
-# Configuration & Host Identity
-# ---------------------------------------------------------------------------
 OUTPUT_VIDEO = os.getenv("OUTPUT_VIDEO", "short.mp4")
 CHARACTER_FILE = Path(os.getenv("CHARACTER_FILE", "maya_character.json"))
 USED_AVATARS_FILE = Path(os.getenv("USED_AVATARS_FILE", "used_avatars.json"))
-AVATAR_DIR = Path(os.getenv("AVATAR_DIR", "assets/maya"))
 
 WIDTH = 1080
 HEIGHT = 1920
@@ -43,7 +39,7 @@ GAME_MODES = [
 ]
 
 
-def load_or_init_character() -> dict:
+def load_character() -> dict:
     if CHARACTER_FILE.exists():
         try:
             data = json.loads(CHARACTER_FILE.read_text(encoding="utf-8"))
@@ -51,7 +47,6 @@ def load_or_init_character() -> dict:
                 return {**DEFAULT_CHARACTER, **data}
         except Exception:
             pass
-    CHARACTER_FILE.write_text(json.dumps(DEFAULT_CHARACTER, indent=2), encoding="utf-8")
     return dict(DEFAULT_CHARACTER)
 
 
@@ -70,9 +65,6 @@ def save_used_avatars(items: list) -> None:
     USED_AVATARS_FILE.write_text(json.dumps(items[-200:], indent=2), encoding="utf-8")
 
 
-# ---------------------------------------------------------------------------
-# Dynamic Game Generators (5 distinct mechanics)
-# ---------------------------------------------------------------------------
 def build_dynamic_game(rng: random.Random, host: dict) -> dict:
     mode = os.getenv("FORCE_GAME_MODE", "").strip()
     if mode not in GAME_MODES:
@@ -85,48 +77,30 @@ def build_dynamic_game(rng: random.Random, host: dict) -> dict:
         wrong_guess = [d if i == 0 else (d % 9) + 1 for i, d in enumerate(digits)]
         answer = "".join(str(d) for d in digits)
         scenes = [
-            (
-                "01_hook",
-                f"{name} leans over a glowing steel vault in a dark studio.",
-                f"One 3-digit code. Most people fail on lock two.",
-                f"First clue: sum is {sum(digits)}. Lock 1 is {digits[0]}.",
-            ),
-            (
-                "02_twist",
-                f"{name} taps a cracked glass keypad, red laser grid pulsing.",
-                f"Someone guessed {''.join(map(str, wrong_guess))} — wrong digit order.",
-                f"Middle digit is {digits[1]}. Last digit is {'even' if digits[2] % 2 == 0 else 'odd'}.",
-            ),
-            (
-                "03_climax",
-                f"{name} holds up a brass key under spotlight smoke, 3 seconds left.",
-                f"Lock it in before the siren drops.",
-                f"Final code: {answer}. Did you beat {name}?",
-            ),
+            ("01_hook", f"{name} leans over a glowing steel vault in a dark studio.",
+             "One 3-digit code. Most fail on lock two.",
+             f"Sum is {sum(digits)}. Lock 1 is {digits[0]}."),
+            ("02_twist", f"{name} taps a cracked glass keypad, red laser grid pulsing.",
+             f"Someone guessed {''.join(map(str, wrong_guess))} - wrong order.",
+             f"Middle is {digits[1]}. Last is {'even' if digits[2] % 2 == 0 else 'odd'}."),
+            ("03_climax", f"{name} holds a brass key under spotlight smoke.",
+             "Lock it in before time runs out.",
+             f"Final code: {answer}. Beat {name}?"),
         ]
-        title = f"Maya's 3-Lock Vault Challenge ({answer})"
+        title = f"Maya Vault Challenge ({answer})"
 
     elif mode == "glass_bridge":
         rounds = [rng.choice(["LEFT", "RIGHT"]) for _ in range(3)]
         scenes = [
-            (
-                "01_hook",
-                f"{name} stands above a neon glass walkway in moody rain.",
-                f"Three steps. One crack ends your run.",
-                f"Step 1: {rounds[0]} holds. Wait—check the reflection.",
-            ),
-            (
-                "02_twist",
-                f"{name} smirks beside two flickering floor panels, sparks rising.",
-                f"Rule flip: Step 2 is {rounds[1]} ONLY if you didn't blink.",
-                f"Camera zooms on the stress lines under {rounds[1]}.",
-            ),
-            (
-                "03_climax",
-                f"{name} steps onto the final glowing slab as spotlights flare.",
-                f"Path that survived: {' -> '.join(rounds)}.",
-                f"Comment if you made it across alive.",
-            ),
+            ("01_hook", f"{name} stands above a neon glass walkway in rain.",
+             "Three steps. One crack ends your run.",
+             f"Step 1: {rounds[0]} holds. Check the reflection."),
+            ("02_twist", f"{name} smirks beside two flickering floor panels.",
+             f"Rule flip: Step 2 is {rounds[1]} if you didn't blink.",
+             f"Watch the stress lines on {rounds[1]}."),
+            ("03_climax", f"{name} steps onto the final glowing slab.",
+             f"Safe path: {' - '.join(rounds)}.",
+             "Did you survive?"),
         ]
         title = f"Glass Bridge With Maya: {'-'.join(rounds)}"
 
@@ -134,95 +108,60 @@ def build_dynamic_game(rng: random.Random, host: dict) -> dict:
         fake_rule = rng.choice(["CLOCKWISE", "BLUE DOOR", "3 CARDS"])
         real_rule = rng.choice(["REVERSE", "RED DOOR", "4 CARDS"])
         scenes = [
-            (
-                "01_hook",
-                f"{name} sits at a velvet table with three surveillance monitors.",
-                f"Spot the lie before {name} finishes this sentence.",
-                f"Monitor A says '{fake_rule}'. Look at the timestamp.",
-            ),
-            (
-                "02_twist",
-                f"{name} flips a monitor around, revealing a hidden camera angle.",
-                f"The audio was looped. Real tell: {real_rule}.",
-                f"90% missed the second frame.",
-            ),
-            (
-                "03_climax",
-                f"{name} leans toward the lens in crisp crimson backlight.",
-                f"Anomaly caught: {real_rule}.",
-                f"Drop your score in the comments.",
-            ),
+            ("01_hook", f"{name} sits at a velvet table with three monitors.",
+             "Spot the lie before she finishes.",
+             f"Monitor A says {fake_rule}. Check the clock."),
+            ("02_twist", f"{name} flips a monitor showing a hidden angle.",
+             f"Audio was looped. Real tell: {real_rule}.",
+             "90% missed frame two."),
+            ("03_climax", f"{name} leans toward the lens in crimson light.",
+             f"Anomaly: {real_rule}.",
+             "Drop your score below."),
         ]
         title = f"Spot The Lie With Maya: {real_rule}"
 
     elif mode == "auction_bluff":
         boxes = [
-            ("Velvet Case", rng.choice(["₹50K", "Empty", "₹2L"])),
-            ("Brass Tube", rng.choice(["₹10K", "₹5L", "Trap"])),
-            ("Mirror Box", rng.choice(["₹1L", "Double", "Zero"])),
+            ("Velvet Case", rng.choice(["50K", "Empty", "2L"])),
+            ("Brass Tube", rng.choice(["10K", "5L", "Trap"])),
+            ("Mirror Box", rng.choice(["1L", "Double", "Zero"])),
         ]
         pick = rng.choice(boxes)
         scenes = [
-            (
-                "01_hook",
-                f"{name} rests one gloved hand on three sealed auction boxes.",
-                f"Two are bluffs. One pays out big.",
-                f"Boxes: Velvet Case, Brass Tube, Mirror Box.",
-            ),
-            (
-                "02_twist",
-                f"{name} raises an eyebrow, sliding the {pick[0]} toward center.",
-                f"Dealer's whisper: 'Don't trust the heaviest one.'",
-                f"Final swap window closing.",
-            ),
-            (
-                "03_climax",
-                f"{name} pops the latch under warm golden studio beams.",
-                f"{pick[0]} revealed: {pick[1]}.",
-                f"Would you have held or folded?",
-            ),
+            ("01_hook", f"{name} rests one hand on three sealed boxes.",
+             "Two bluffs. One real payout.",
+             "Velvet Case, Brass Tube, Mirror Box."),
+            ("02_twist", f"{name} slides {pick[0]} toward center.",
+             "Don't trust the heaviest one.",
+             "Last chance to swap."),
+            ("03_climax", f"{name} pops the latch in golden light.",
+             f"{pick[0]}: {pick[1]}.",
+             "Hold or fold?"),
         ]
-        title = f"Maya's Bluff Auction: {pick[0]} = {pick[1]}"
+        title = f"Maya Bluff Auction: {pick[0]} = {pick[1]}"
 
-    else:  # countdown_swap
+    else:
         target = rng.choice(["RED", "GOLD", "SILVER"])
         decoy = "BLUE" if target != "BLUE" else "GREEN"
         scenes = [
-            (
-                "01_hook",
-                f"{name} holds three glowing chips in a dark penthouse lounge.",
-                f"Mid-round swap: ignore {decoy}, track {target}.",
-                f"Shuffle one: fast and clean.",
-            ),
-            (
-                "02_twist",
-                f"{name} crosses her wrists, swapping two chips out of frame.",
-                f"Slow-mo check: {target} just changed hands.",
-                f"Don't lose the edge.",
-            ),
-            (
-                "03_climax",
-                f"{name} opens her palm to reveal the surviving chip.",
-                f"Winner: {target} chip.",
-                f"Did you track it or get played?",
-            ),
+            ("01_hook", f"{name} holds three glowing chips in a lounge.",
+             f"Ignore {decoy}. Track {target}.",
+             "Shuffle one: fast and clean."),
+            ("02_twist", f"{name} crosses her wrists, swapping chips.",
+             f"Slow-mo check: {target} moved.",
+             "Keep your eyes locked."),
+            ("03_climax", f"{name} opens her palm to reveal the winner.",
+             f"Winner: {target}.",
+             "Did you track it?"),
         ]
         title = f"Countdown Swap With Maya: {target}"
 
-    return {
-        "mode": mode,
-        "title": title[:95],
-        "scenes": scenes,
-    }
+    return {"mode": mode, "title": title[:95], "scenes": scenes}
 
 
-# ---------------------------------------------------------------------------
-# Multi-Provider Image Generation (with automatic fallback)
-# ---------------------------------------------------------------------------
 def generate_scene_image(prompt: str, out_path: Path, seed: int) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    # 1. Pollinations (free, no neuron quota)
     try:
         url = (
             f"https://image.pollinations.ai/prompt/{quote(prompt)}"
@@ -235,7 +174,6 @@ def generate_scene_image(prompt: str, out_path: Path, seed: int) -> None:
     except Exception:
         pass
 
-    # 2. Hugging Face Inference API (optional)
     hf_token = os.getenv("HF_TOKEN", "").strip()
     if hf_token:
         try:
@@ -252,7 +190,6 @@ def generate_scene_image(prompt: str, out_path: Path, seed: int) -> None:
         except Exception:
             pass
 
-    # 3. Cloudflare Workers AI (optional fallback)
     cf_account = os.getenv("CF_ACCOUNT_ID", "").strip()
     cf_token = os.getenv("CF_API_TOKEN", "").strip()
     if cf_account and cf_token:
@@ -277,38 +214,26 @@ def generate_scene_image(prompt: str, out_path: Path, seed: int) -> None:
         except Exception:
             pass
 
-    # 4. Guaranteed FFmpeg dark editorial fallback card
     safe_text = prompt.replace("'", "").replace(":", " -")[:80]
     subprocess.run(
         [
-            "ffmpeg", "-y",
-            "-f", "lavfi",
-            "-i", f"color=c=#120914:s={WIDTH}x{HEIGHT}:d=1",
+            "ffmpeg", "-y", "-f", "lavfi", "-i", f"color=c=#120914:s={WIDTH}x{HEIGHT}:d=1",
             "-vf", (
                 f"drawbox=x=60:y=260:w={WIDTH-120}:h={HEIGHT-520}:color=#ff2e63@0.25:t=4,"
                 f"drawtext=text='{safe_text}':fontcolor=white:fontsize=36:x=(w-text_w)/2:y=(h-text_h)/2"
             ),
-            "-frames:v", "1",
-            str(out_path),
+            "-frames:v", "1", str(out_path),
         ],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
 
 
-# ---------------------------------------------------------------------------
-# Voiceover (edge-tts with silent audio fallback)
-# ---------------------------------------------------------------------------
 def synthesize_narration(text: str, out_mp3: Path) -> None:
     voice = os.getenv("TTS_VOICE", "en-IN-NeerjaNeural")
     try:
         subprocess.run(
             ["edge-tts", "--voice", voice, "--text", text, "--write-media", str(out_mp3)],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            timeout=30,
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30,
         )
         if out_mp3.exists() and out_mp3.stat().st_size > 1000:
             return
@@ -316,51 +241,30 @@ def synthesize_narration(text: str, out_mp3: Path) -> None:
         pass
 
     subprocess.run(
-        [
-            "ffmpeg", "-y",
-            "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
-            "-t", "5",
-            "-q:a", "9",
-            str(out_mp3),
-        ],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
+        ["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "5", "-q:a", "9", str(out_mp3)],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
 
 
 def get_audio_duration(path: Path) -> float:
     try:
         res = subprocess.run(
-            [
-                "ffprobe", "-v", "error",
-                "-show_entries", "format=duration",
-                "-of", "default=noprint_wrappers=1:nokey=1",
-                str(path),
-            ],
-            capture_output=True,
-            text=True,
-            check=True,
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+             "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
+            capture_output=True, text=True, check=True,
         )
-        val = float(res.stdout.strip())
-        return max(3.5, min(14.0, val + 0.6))
+        return max(3.5, min(14.0, float(res.stdout.strip()) + 0.6))
     except Exception:
         return 5.5
 
 
 def escape_drawtext(text: str) -> str:
     return (
-        text.replace("\\", "\\\\")
-        .replace(":", "\\:")
-        .replace("'", "")
-        .replace("%", "")
-        .replace("\n", " ")
+        text.replace("\\", "\\\\").replace(":", "\\:")
+        .replace("'", "").replace("%", "").replace("\n", " ")
     )
 
 
-# ---------------------------------------------------------------------------
-# Video Rendering
-# ---------------------------------------------------------------------------
 def render_short(game: dict, host: dict, workdir: Path) -> Path:
     clip_paths = []
     used_avatars = load_used_avatars()
@@ -371,8 +275,7 @@ def render_short(game: dict, host: dict, workdir: Path) -> Path:
         aud_path = workdir / f"{tag}.mp3"
         clip_path = workdir / f"{tag}.mp4"
 
-        prompt = f"{host['visual_anchor']}, {visual_beat}"
-        generate_scene_image(prompt, img_path, seed)
+        generate_scene_image(f"{host['visual_anchor']}, {visual_beat}", img_path, seed)
         synthesize_narration(f"{line_main} {line_sub}", aud_path)
         dur = get_audio_duration(aud_path)
 
@@ -393,59 +296,38 @@ def render_short(game: dict, host: dict, workdir: Path) -> Path:
 
         subprocess.run(
             [
-                "ffmpeg", "-y",
-                "-loop", "1", "-i", str(img_path),
-                "-i", str(aud_path),
-                "-vf", vf,
-                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(FPS),
-                "-c:a", "aac", "-b:a", "128k",
-                "-shortest",
-                str(clip_path),
+                "ffmpeg", "-y", "-loop", "1", "-i", str(img_path), "-i", str(aud_path),
+                "-vf", vf, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(FPS),
+                "-c:a", "aac", "-b:a", "128k", "-shortest", str(clip_path),
             ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
         clip_paths.append(clip_path)
         used_avatars.append({"ts": datetime.now(timezone.utc).isoformat(), "tag": tag, "mode": game["mode"]})
 
     concat_list = workdir / "concat.txt"
-    concat_list.write_text(
-        "\n".join(f"file '{p.resolve()}'" for p in clip_paths) + "\n",
-        encoding="utf-8",
-    )
+    concat_list.write_text("\n".join(f"file '{p.resolve()}'" for p in clip_paths) + "\n", encoding="utf-8")
 
     out_path = Path(OUTPUT_VIDEO)
     subprocess.run(
-        [
-            "ffmpeg", "-y",
-            "-f", "concat", "-safe", "0",
-            "-i", str(concat_list),
-            "-c", "copy",
-            str(out_path),
-        ],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
+        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(out_path)],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
 
     save_used_avatars(used_avatars)
     return out_path
 
 
-# ---------------------------------------------------------------------------
-# Optional YouTube Upload Hook
-# ---------------------------------------------------------------------------
 def maybe_upload_youtube(video_path: Path, title: str, mode: str) -> None:
     if os.getenv("UPLOAD_YOUTUBE", "false").lower() != "true":
-        print(f"Skipping YouTube upload (UPLOAD_YOUTUBE!=true). Rendered: {video_path}")
+        print(f"UPLOAD_YOUTUBE is false; saved {video_path}")
         return
 
     client_id = os.getenv("YT_CLIENT_ID", "")
     client_secret = os.getenv("YT_CLIENT_SECRET", "")
     refresh_token = os.getenv("YT_REFRESH_TOKEN", "")
     if not (client_id and client_secret and refresh_token):
-        print("YouTube credentials missing; keeping local render.")
+        print("YouTube secrets missing; skipped upload.")
         return
 
     token_resp = requests.post(
@@ -460,7 +342,7 @@ def maybe_upload_youtube(video_path: Path, title: str, mode: str) -> None:
     ).json()
     access_token = token_resp.get("access_token")
     if not access_token:
-        print("Failed to refresh YouTube token:", token_resp)
+        print("YouTube refresh failed (re-generate YT_REFRESH_TOKEN):", token_resp)
         return
 
     metadata = {
@@ -502,7 +384,7 @@ def main() -> None:
     seed = int(hashlib.sha256(run_key.encode()).hexdigest()[:8], 16)
     rng = random.Random(seed)
 
-    host = load_or_init_character()
+    host = load_character()
     game = build_dynamic_game(rng, host)
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -514,4 +396,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
