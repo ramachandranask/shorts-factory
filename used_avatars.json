@@ -144,5 +144,20 @@
     "ts": "2027-01-01T16:29:09.473136+00:00",
     "tag": "03_climax",
     "mode": "glass_bridge"
+  },
+  {
+    "ts": "2027-01-02T15:11:37.626979+00:00",
+    "tag": "01_hook",
+    "mode": "countdown_swap"
+  },
+  {
+    "ts": "2027-01-02T15:11:43.284171+00:00",
+    "tag": "02_twist",
+    "mode": "countdown_swap"
+  },
+  {
+    "ts": "2027-01-02T15:11:48.250300+00:00",
+    "tag": "03_climax",
+    "mode": "countdown_swap"
   }
 ]
